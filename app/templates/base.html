@@ -1,0 +1,592 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}PoliServ{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --background: #0B131B;
+            --surface: #101820;
+            --surface-light: #16242D;
+            --text-primary: #F1F5F7;
+            --text-muted: #91A0AA;
+            --accent: #B7F23B;
+            --teal: #22B8A7;
+            --border: #263640;
+            --danger: #D65B5B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .navbar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 24px;
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--accent);
+            color: var(--background);
+            font-weight: 800;
+            font-size: 18px;
+            border-radius: 4px;
+        }
+
+        .brand-name {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-name span {
+            color: var(--accent);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--accent);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .nav-user {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .nav-user strong {
+            color: var(--text-primary);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 15px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--background);
+            border-color: var(--accent);
+        }
+
+        .btn-primary:hover {
+            background: #a6df2e;
+        }
+
+        .btn-secondary {
+            background: var(--surface-light);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--teal);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 35px 24px 55px;
+            flex: 1;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 24px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -0.7px;
+            margin-bottom: 7px;
+        }
+
+        .page-heading p {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            display: block;
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: var(--background);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--teal);
+        }
+
+        .form-control::placeholder {
+            color: #63727C;
+        }
+
+        select.form-control {
+            cursor: pointer;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            min-width: 600px;
+        }
+
+        th {
+            padding: 13px 14px;
+            text-align: left;
+            background: var(--surface-light);
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-primary);
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background: rgba(255, 255, 255, 0.015);
+        }
+
+        .alert {
+            padding: 13px 16px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .alert-success {
+            background: rgba(34, 184, 167, 0.08);
+            border-color: var(--teal);
+            color: #70D6C9;
+        }
+
+        .alert-danger,
+        .alert-error {
+            background: rgba(214, 91, 91, 0.08);
+            border-color: var(--danger);
+            color: #F08B8B;
+        }
+
+        .alert-warning {
+            background: rgba(183, 242, 59, 0.07);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 9px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .footer {
+            border-top: 1px solid var(--border);
+            background: var(--surface);
+            padding: 20px 24px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+
+        .mobile-menu-button {
+            display: none;
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 8px 11px;
+            border-radius: 4px;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .logout-form {
+            display: inline;
+            margin: 0;
+        }
+
+        @media (max-width: 950px) {
+            .nav-container {
+                flex-wrap: wrap;
+                padding-top: 15px;
+                padding-bottom: 15px;
+            }
+
+            .mobile-menu-button {
+                display: block;
+            }
+
+            .nav-menu {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0;
+                padding-top: 10px;
+                border-top: 1px solid var(--border);
+            }
+
+            .nav-menu.show {
+                display: flex;
+            }
+
+            .nav-menu li {
+                width: 100%;
+            }
+
+            .nav-menu a {
+                display: block;
+                padding: 12px 0;
+            }
+
+            .nav-right {
+                margin-left: auto;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px 16px 40px;
+            }
+
+            .nav-container {
+                padding-left: 16px;
+                padding-right: 16px;
+                gap: 12px;
+            }
+
+            .nav-user {
+                display: none;
+            }
+
+            .page-heading h1 {
+                font-size: 21px;
+            }
+
+            .card {
+                padding: 17px;
+            }
+        }
+
+        {% block extra_css %}{% endblock %}
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+
+            <a href="{{ url_for('index') }}" class="brand">
+                <div class="brand-mark">P</div>
+                <div class="brand-name">Poli<span>Serv</span></div>
+            </a>
+
+            <button
+                type="button"
+                class="mobile-menu-button"
+                onclick="document.getElementById('navMenu').classList.toggle('show')"
+            >
+                Menu
+            </button>
+
+            <ul class="nav-menu" id="navMenu">
+
+                {% if current_user.is_authenticated %}
+
+                    {% if current_user.role == 'masyarakat' %}
+
+                        <li>
+                            <a class="{{ 'active' if request.endpoint == 'masyarakat.dashboard' else '' }}"
+                               href="{{ url_for('masyarakat.dashboard') }}">
+                                Dashboard
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="{{ 'active' if request.endpoint == 'masyarakat.sim' else '' }}"
+                               href="{{ url_for('masyarakat.sim') }}">
+                                Data SIM
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="{{ 'active' if request.endpoint == 'masyarakat.kendaraan' else '' }}"
+                               href="{{ url_for('masyarakat.kendaraan') }}">
+                                Kendaraan
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="{{ 'active' if request.endpoint == 'masyarakat.pengajuan' else '' }}"
+                               href="{{ url_for('masyarakat.pengajuan') }}">
+                                Pengajuan
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="{{ 'active' if request.endpoint == 'masyarakat.riwayat' else '' }}"
+                               href="{{ url_for('masyarakat.riwayat') }}">
+                                Riwayat
+                            </a>
+                        </li>
+
+                    {% elif current_user.role == 'petugas' %}
+
+                        <li>
+                            <a class="{{ 'active' if request.endpoint == 'petugas.dashboard' else '' }}"
+                               href="{{ url_for('petugas.dashboard') }}">
+                                Dashboard
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="{{ 'active' if request.endpoint == 'petugas.verifikasi' else '' }}"
+                               href="{{ url_for('petugas.verifikasi') }}">
+                                Verifikasi
+                            </a>
+                        </li>
+
+                    {% elif current_user.role == 'admin' %}
+
+                        <li>
+                            <a class="{{ 'active' if request.endpoint == 'admin.dashboard' else '' }}"
+                               href="{{ url_for('admin.dashboard') }}">
+                                Dashboard
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="{{ 'active' if request.endpoint == 'admin.users' else '' }}"
+                               href="{{ url_for('admin.users') }}">
+                                Kelola Pengguna
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="{{ 'active' if request.endpoint == 'admin.pengajuan' else '' }}"
+                               href="{{ url_for('admin.pengajuan') }}">
+                                Pengajuan
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="{{ 'active' if request.endpoint == 'admin.pembayaran' else '' }}"
+                               href="{{ url_for('admin.pembayaran') }}">
+                                Pembayaran
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="{{ 'active' if request.endpoint == 'admin.pengiriman' else '' }}"
+                               href="{{ url_for('admin.pengiriman') }}">
+                                Pengiriman
+                            </a>
+                        </li>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <li>
+                        <a href="{{ url_for('index') }}">Beranda</a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('auth.login') }}">Layanan</a>
+                    </li>
+
+                {% endif %}
+
+            </ul>
+
+            <div class="nav-right">
+
+                {% if current_user.is_authenticated %}
+
+                    <div class="nav-user">
+                        Halo, <strong>{{ current_user.nama_lengkap }}</strong>
+                    </div>
+
+                    <form
+                        action="{{ url_for('auth.logout') }}"
+                        method="POST"
+                        class="logout-form"
+                    >
+                        <button type="submit" class="btn btn-secondary">
+                            Keluar
+                        </button>
+                    </form>
+
+                {% else %}
+
+                    <a href="{{ url_for('auth.login') }}" class="btn btn-secondary">
+                        Masuk
+                    </a>
+
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-primary">
+                        Daftar
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+    </nav>
+
+
+    <main class="container">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+
+    <footer class="footer">
+        <p>PoliServ &copy; 2026 — Sistem Pelayanan SIM dan Kendaraan</p>
+    </footer>
+
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

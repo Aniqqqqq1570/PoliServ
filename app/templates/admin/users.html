@@ -1,0 +1,544 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Kelola Pengguna - PoliServ{% endblock %}
+
+{% block extra_css %}
+<style>
+    .users-layout {
+        display: grid;
+        grid-template-columns: 340px minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+    }
+
+    .section-title {
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+
+    .section-description {
+        color: var(--text-muted);
+        font-size: 13px;
+        margin-bottom: 22px;
+    }
+
+    .user-count {
+        color: var(--text-muted);
+        font-size: 12px;
+        margin-bottom: 15px;
+    }
+
+    .user-name {
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    .user-email {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 4px;
+    }
+
+    .role-select,
+    .filter-control {
+        min-width: 120px;
+        padding: 8px 10px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text-primary);
+        border-radius: 4px;
+        font-size: 12px;
+    }
+
+    .action-group {
+        display: flex;
+        gap: 7px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .btn-danger {
+        background: #8f3434;
+        color: white;
+        border: none;
+    }
+
+    .btn-danger:hover {
+        background: #a64040;
+    }
+
+    .role-badge,
+    .verification-badge {
+        display: inline-block;
+        padding: 5px 9px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 600;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        white-space: nowrap;
+    }
+
+    .verification-pending {
+        color: #FDE68A;
+        border-color: rgba(234, 179, 8, 0.3);
+        background: rgba(234, 179, 8, 0.08);
+    }
+
+    .verification-approved {
+        color: #86EFAC;
+        border-color: rgba(34, 197, 94, 0.3);
+        background: rgba(34, 197, 94, 0.08);
+    }
+
+    .verification-rejected {
+        color: #FCA5A5;
+        border-color: rgba(239, 68, 68, 0.3);
+        background: rgba(239, 68, 68, 0.08);
+    }
+
+    .user-filters {
+        display: grid;
+        grid-template-columns: minmax(180px, 1fr) 150px 170px;
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .search-input {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text-primary);
+        border-radius: 4px;
+        font-size: 12px;
+    }
+
+    .search-input:focus,
+    .filter-control:focus,
+    .role-select:focus {
+        outline: 1px solid var(--accent);
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    .users-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+    }
+
+    .users-table th,
+    .users-table td {
+        padding: 13px 11px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+        vertical-align: middle;
+    }
+
+    .users-table th {
+        color: var(--text-muted);
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .users-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .user-actions {
+        min-width: 250px;
+    }
+
+    .account-self {
+        color: var(--text-muted);
+        font-size: 11px;
+    }
+
+    .empty-data {
+        text-align: center;
+        color: var(--text-muted);
+        padding: 25px;
+    }
+
+    @media (max-width: 1100px) {
+        .users-layout {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 650px) {
+        .user-filters {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h1>Kelola Pengguna</h1>
+        <p>Kelola akun masyarakat dan petugas PoliServ.</p>
+    </div>
+</div>
+
+
+<div class="users-layout">
+
+    <!-- FORM TAMBAH PETUGAS -->
+
+    <div class="card">
+
+        <h3 class="section-title">Tambah Petugas</h3>
+
+        <p class="section-description">
+            Buat akun baru untuk petugas pelayanan.
+        </p>
+
+        <form action="{{ url_for('admin.tambah_petugas') }}" method="POST">
+
+            <div class="form-group">
+                <label for="nik">NIK</label>
+                <input
+                    type="text"
+                    id="nik"
+                    name="nik"
+                    class="form-control"
+                    maxlength="16"
+                    minlength="16"
+                    pattern="[0-9]{16}"
+                    placeholder="Masukkan 16 digit NIK"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="nama_lengkap">Nama Lengkap</label>
+                <input
+                    type="text"
+                    id="nama_lengkap"
+                    name="nama_lengkap"
+                    class="form-control"
+                    maxlength="100"
+                    placeholder="Nama petugas"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="no_hp">Nomor HP</label>
+                <input
+                    type="tel"
+                    id="no_hp"
+                    name="no_hp"
+                    class="form-control"
+                    minlength="10"
+                    maxlength="15"
+                    pattern="[0-9]{10,15}"
+                    placeholder="08xxxxxxxxxx"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="form-control"
+                    maxlength="100"
+                    placeholder="petugas@email.com"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="form-control"
+                    minlength="8"
+                    placeholder="Minimal 8 karakter"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                Tambahkan Petugas
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- DAFTAR PENGGUNA -->
+
+    <div class="card">
+
+        <h3 class="section-title">Daftar Pengguna</h3>
+
+        <p class="section-description">
+            Data seluruh akun yang terdaftar di sistem.
+        </p>
+
+        <div class="user-filters">
+
+            <input
+                type="text"
+                id="searchUser"
+                class="search-input"
+                placeholder="Cari nama, NIK, atau email..."
+            >
+
+            <select id="filterRole" class="filter-control">
+                <option value="">Semua Role</option>
+                <option value="masyarakat">Masyarakat</option>
+                <option value="petugas">Petugas</option>
+                <option value="admin">Admin</option>
+            </select>
+
+            <select id="filterStatus" class="filter-control">
+                <option value="">Semua Status</option>
+                <option value="belum diverifikasi">Belum Diverifikasi</option>
+                <option value="terverifikasi">Terverifikasi</option>
+                <option value="ditolak">Ditolak</option>
+            </select>
+
+        </div>
+
+        <div class="user-count">
+            Menampilkan <strong id="jumlahUser">{{ data_user|length }}</strong>
+            dari {{ data_user|length }} pengguna
+        </div>
+
+        <div class="table-wrapper">
+
+            <table class="users-table">
+
+                <thead>
+                    <tr>
+                        <th>Pengguna</th>
+                        <th>NIK</th>
+                        <th>Nomor HP</th>
+                        <th>Status</th>
+                        <th>Role</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="userTableBody">
+
+                    {% for user in data_user %}
+
+                    <tr
+                        class="user-row"
+                        data-search="{{ (user.nama_lengkap ~ ' ' ~ user.nik ~ ' ' ~ user.email)|lower }}"
+                        data-role="{{ user.role|lower }}"
+                        data-status="{{ user.status_verifikasi|lower }}"
+                    >
+
+                        <td>
+                            <div class="user-name">
+                                {{ user.nama_lengkap }}
+                            </div>
+
+                            <div class="user-email">
+                                {{ user.email }}
+                            </div>
+                        </td>
+
+                        <td>{{ user.nik }}</td>
+
+                        <td>{{ user.no_hp }}</td>
+
+                        <td>
+                            {% if user.status_verifikasi == 'Terverifikasi' %}
+
+                                <span class="verification-badge verification-approved">
+                                    Terverifikasi
+                                </span>
+
+                            {% elif user.status_verifikasi == 'Ditolak' %}
+
+                                <span class="verification-badge verification-rejected">
+                                    Ditolak
+                                </span>
+
+                            {% else %}
+
+                                <span class="verification-badge verification-pending">
+                                    {{ user.status_verifikasi }}
+                                </span>
+
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <span class="role-badge">
+                                {{ user.role|capitalize }}
+                            </span>
+                        </td>
+
+                        <td class="user-actions">
+
+                            <div class="action-group">
+
+                                {% if user.id_user != current_user.id_user and user.role != 'admin' %}
+
+                                <form
+                                    action="{{ url_for('admin.update_role', id_user=user.id_user) }}"
+                                    method="POST"
+                                    class="action-group"
+                                >
+
+                                    <select
+                                        name="role"
+                                        class="role-select"
+                                        aria-label="Pilih role pengguna"
+                                    >
+
+                                        <option
+                                            value="masyarakat"
+                                            {% if user.role == 'masyarakat' %}selected{% endif %}
+                                        >
+                                            Masyarakat
+                                        </option>
+
+                                        <option
+                                            value="petugas"
+                                            {% if user.role == 'petugas' %}selected{% endif %}
+                                        >
+                                            Petugas
+                                        </option>
+
+                                    </select>
+
+                                    <button type="submit" class="btn btn-secondary">
+                                        Simpan
+                                    </button>
+
+                                </form>
+
+                                <form
+                                    action="{{ url_for('admin.hapus_user', id_user=user.id_user) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Yakin ingin menghapus pengguna ini?')"
+                                >
+
+                                    <button type="submit" class="btn btn-danger">
+                                        Hapus
+                                    </button>
+
+                                </form>
+
+                                {% elif user.id_user == current_user.id_user %}
+
+                                    <span class="account-self">
+                                        Akun Anda
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="account-self">
+                                        Akun Admin
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="6" class="empty-data">
+                            Belum ada pengguna.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                    <tr id="noSearchResult" style="display: none;">
+                        <td colspan="6" class="empty-data">
+                            Tidak ada pengguna yang sesuai dengan pencarian.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+    const searchUser = document.getElementById('searchUser');
+    const filterRole = document.getElementById('filterRole');
+    const filterStatus = document.getElementById('filterStatus');
+    const jumlahUser = document.getElementById('jumlahUser');
+    const noSearchResult = document.getElementById('noSearchResult');
+
+    function filterUsers() {
+
+        const keyword = searchUser.value.toLowerCase().trim();
+        const role = filterRole.value.toLowerCase();
+        const status = filterStatus.value.toLowerCase();
+
+        const rows = document.querySelectorAll('.user-row');
+
+        let jumlah = 0;
+
+        rows.forEach(function(row) {
+
+            const searchData = row.dataset.search;
+            const userRole = row.dataset.role;
+            const userStatus = row.dataset.status;
+
+            const cocokSearch = searchData.includes(keyword);
+            const cocokRole = role === '' || userRole === role;
+            const cocokStatus = status === '' || userStatus === status;
+
+            if (cocokSearch && cocokRole && cocokStatus) {
+                row.style.display = '';
+                jumlah++;
+            } else {
+                row.style.display = 'none';
+            }
+
+        });
+
+        jumlahUser.textContent = jumlah;
+
+        if (jumlah === 0 && rows.length > 0) {
+            noSearchResult.style.display = '';
+        } else {
+            noSearchResult.style.display = 'none';
+        }
+    }
+
+    searchUser.addEventListener('input', filterUsers);
+    filterRole.addEventListener('change', filterUsers);
+    filterStatus.addEventListener('change', filterUsers);
+</script>
+{% endblock %}

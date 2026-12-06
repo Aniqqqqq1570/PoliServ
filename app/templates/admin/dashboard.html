@@ -1,0 +1,673 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Dashboard Admin - PoliServ{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-heading {
+        margin-bottom: 25px;
+    }
+
+    .page-heading h1 {
+        font-size: 25px;
+        margin-bottom: 7px;
+    }
+
+    .page-heading p {
+        color: var(--text-muted);
+        font-size: 13px;
+    }
+
+    .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .summary-card {
+        padding: 20px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: 5px;
+    }
+
+    .summary-label {
+        color: var(--text-muted);
+        font-size: 12px;
+        margin-bottom: 12px;
+    }
+
+    .summary-number {
+        font-size: 27px;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+
+    .summary-note {
+        color: var(--text-muted);
+        font-size: 11px;
+        margin-top: 9px;
+    }
+
+    .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .section-heading h2 {
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .section-heading a {
+        color: var(--accent);
+        font-size: 12px;
+        text-decoration: none;
+    }
+
+    .section-heading a:hover {
+        text-decoration: underline;
+    }
+
+    .status {
+        display: inline-block;
+        padding: 5px 9px;
+        border-radius: 4px;
+        border: 1px solid var(--border);
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .status-success {
+        color: #86EFAC;
+        background: rgba(34, 197, 94, 0.08);
+        border-color: rgba(34, 197, 94, 0.25);
+    }
+
+    .status-warning {
+        color: #FDE68A;
+        background: rgba(234, 179, 8, 0.08);
+        border-color: rgba(234, 179, 8, 0.25);
+    }
+
+    .status-danger {
+        color: #FCA5A5;
+        background: rgba(239, 68, 68, 0.08);
+        border-color: rgba(239, 68, 68, 0.25);
+    }
+
+    .empty-data {
+        text-align: center;
+        padding: 25px;
+        color: var(--text-muted);
+    }
+
+    .monitoring-section {
+        margin-bottom: 24px;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 13px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+        white-space: nowrap;
+    }
+
+    .data-table th {
+        color: var(--text-muted);
+        font-weight: 600;
+    }
+
+    .data-table td {
+        color: var(--text-primary);
+    }
+
+    .data-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .overview-section {
+        margin-bottom: 28px;
+    }
+
+    .overview-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+    }
+
+    .overview-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        padding: 18px;
+    }
+
+    .overview-card h3 {
+        font-size: 13px;
+        margin-bottom: 15px;
+    }
+
+    .overview-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 12px;
+    }
+
+    .overview-row:last-child {
+        border-bottom: none;
+    }
+
+    .overview-row span {
+        color: var(--text-muted);
+    }
+
+    .overview-row strong {
+        color: var(--text-primary);
+    }
+
+    @media (max-width: 900px) {
+        .summary-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .overview-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 500px) {
+        .summary-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .page-heading h1 {
+            font-size: 22px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+{% if halaman == 'dashboard' %}
+
+<div class="page-heading">
+    <h1>Dashboard Admin</h1>
+    <p>Ringkasan aktivitas pelayanan PoliServ.</p>
+</div>
+
+
+<!-- RINGKASAN DATA -->
+
+<div class="summary-grid">
+
+    <div class="summary-card">
+        <div class="summary-label">Total Masyarakat</div>
+        <div class="summary-number">{{ total_masyarakat }}</div>
+    </div>
+
+    <div class="summary-card">
+        <div class="summary-label">Total Petugas</div>
+        <div class="summary-number">{{ total_petugas }}</div>
+    </div>
+
+    <div class="summary-card">
+        <div class="summary-label">Total Pengajuan</div>
+        <div class="summary-number">{{ total_pengajuan }}</div>
+    </div>
+
+    <div class="summary-card">
+        <div class="summary-label">Total Pembayaran</div>
+        <div class="summary-number">{{ total_pembayaran }}</div>
+    </div>
+
+    <div class="summary-card">
+        <div class="summary-label">Menunggu Verifikasi</div>
+        <div class="summary-number">{{ total_verifikasi }}</div>
+        <div class="summary-note">Akun masyarakat</div>
+    </div>
+
+    <div class="summary-card">
+        <div class="summary-label">Total Pengiriman</div>
+        <div class="summary-number">{{ total_pengiriman }}</div>
+    </div>
+
+    <div class="summary-card">
+        <div class="summary-label">Pembayaran Pending</div>
+        <div class="summary-number">{{ pembayaran_pending }}</div>
+    </div>
+
+    <div class="summary-card">
+        <div class="summary-label">Pembayaran Lunas</div>
+        <div class="summary-number">{{ pembayaran_lunas }}</div>
+    </div>
+
+</div>
+
+
+<!-- RINGKASAN STATUS -->
+
+<div class="overview-section">
+
+    <div class="section-heading">
+        <h2>Ringkasan Pengajuan</h2>
+        <a href="{{ url_for('admin.pengajuan') }}">Lihat semua</a>
+    </div>
+
+    <div class="overview-grid">
+
+        <div class="overview-card">
+            <h3>Status Pengajuan</h3>
+
+            <div class="overview-row">
+                <span>Draf</span>
+                <strong>{{ pengajuan_draf }}</strong>
+            </div>
+
+            <div class="overview-row">
+                <span>Diproses</span>
+                <strong>{{ pengajuan_diproses }}</strong>
+            </div>
+
+            <div class="overview-row">
+                <span>Selesai</span>
+                <strong>{{ pengajuan_selesai }}</strong>
+            </div>
+        </div>
+
+        <div class="overview-card">
+            <h3>Status Pembayaran</h3>
+
+            <div class="overview-row">
+                <span>Pending</span>
+                <strong>{{ pembayaran_pending }}</strong>
+            </div>
+
+            <div class="overview-row">
+                <span>Lunas</span>
+                <strong>{{ pembayaran_lunas }}</strong>
+            </div>
+
+            <div class="overview-row">
+                <span>Total Pembayaran</span>
+                <strong>{{ total_pembayaran }}</strong>
+            </div>
+        </div>
+
+        <div class="overview-card">
+            <h3>Data Pengguna</h3>
+
+            <div class="overview-row">
+                <span>Masyarakat</span>
+                <strong>{{ total_masyarakat }}</strong>
+            </div>
+
+            <div class="overview-row">
+                <span>Petugas</span>
+                <strong>{{ total_petugas }}</strong>
+            </div>
+
+            <div class="overview-row">
+                <span>Belum Diverifikasi</span>
+                <strong>{{ total_verifikasi }}</strong>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- PENGAJUAN TERBARU -->
+
+<div class="card monitoring-section">
+
+    <div class="section-heading">
+        <h2>Pengajuan Terbaru</h2>
+        <a href="{{ url_for('admin.pengajuan') }}">Lihat semua</a>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Pemohon</th>
+                    <th>Jenis Layanan</th>
+                    <th>Tanggal</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in data_pengajuan %}
+                <tr>
+                    <td>#{{ item.id_pengajuan }}</td>
+
+                    <td>
+                        {{ item.pemohon.nama_lengkap if item.pemohon else '-' }}
+                    </td>
+
+                    <td>{{ item.jenis_layanan }}</td>
+
+                    <td>
+                        {{ item.tanggal_pengajuan.strftime('%d-%m-%Y') if item.tanggal_pengajuan else '-' }}
+                    </td>
+
+                    <td>
+                        <span class="status">
+                            {{ item.status_pengajuan }}
+                        </span>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="empty-data">
+                        Belum ada pengajuan.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+
+<!-- PEMBAYARAN TERBARU -->
+
+<div class="card monitoring-section">
+
+    <div class="section-heading">
+        <h2>Pembayaran Terbaru</h2>
+        <a href="{{ url_for('admin.pembayaran') }}">Lihat semua</a>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>Kode Pembayaran</th>
+                    <th>ID Pengajuan</th>
+                    <th>Jumlah</th>
+                    <th>Metode</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in data_pembayaran %}
+                <tr>
+                    <td>{{ item.kode_bayar }}</td>
+
+                    <td>#{{ item.id_pengajuan }}</td>
+
+                    <td>
+                        Rp {{ "{:,.0f}".format(item.jumlah_bayar|float) }}
+                    </td>
+
+                    <td>{{ item.metode_pembayaran or '-' }}</td>
+
+                    <td>
+                        <span class="status">
+                            {{ item.status_pembayaran }}
+                        </span>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="empty-data">
+                        Belum ada pembayaran.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+
+<!-- PENGIRIMAN TERBARU -->
+
+<div class="card monitoring-section">
+
+    <div class="section-heading">
+        <h2>Pengiriman Terbaru</h2>
+        <a href="{{ url_for('admin.pengiriman') }}">Lihat semua</a>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>ID Pengajuan</th>
+                    <th>Nomor Resi</th>
+                    <th>Kurir</th>
+                    <th>Alamat Tujuan</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in data_pengiriman %}
+                <tr>
+                    <td>#{{ item.id_pengajuan }}</td>
+                    <td>{{ item.no_resi or '-' }}</td>
+                    <td>{{ item.kurir or '-' }}</td>
+                    <td>{{ item.alamat_tujuan }}</td>
+
+                    <td>
+                        <span class="status">
+                            {{ item.status_pengiriman }}
+                        </span>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="empty-data">
+                        Belum ada data pengiriman.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+
+{% elif halaman == 'pengajuan' %}
+
+<div class="page-heading">
+    <h1>Monitoring Pengajuan</h1>
+    <p>Daftar seluruh pengajuan layanan masyarakat.</p>
+</div>
+
+<div class="card">
+    <div class="table-wrapper">
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Pemohon</th>
+                    <th>Jenis Layanan</th>
+                    <th>Tanggal Pengajuan</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in data_pengajuan %}
+                <tr>
+                    <td>#{{ item.id_pengajuan }}</td>
+
+                    <td>
+                        {{ item.pemohon.nama_lengkap if item.pemohon else '-' }}
+                    </td>
+
+                    <td>{{ item.jenis_layanan }}</td>
+
+                    <td>
+                        {{ item.tanggal_pengajuan.strftime('%d-%m-%Y') if item.tanggal_pengajuan else '-' }}
+                    </td>
+
+                    <td>
+                        <span class="status">
+                            {{ item.status_pengajuan }}
+                        </span>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="empty-data">
+                        Belum ada pengajuan.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+
+{% elif halaman == 'pembayaran' %}
+
+<div class="page-heading">
+    <h1>Monitoring Pembayaran</h1>
+    <p>Daftar pembayaran seluruh pengajuan layanan.</p>
+</div>
+
+<div class="card">
+    <div class="table-wrapper">
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>Kode Pembayaran</th>
+                    <th>ID Pengajuan</th>
+                    <th>Jumlah</th>
+                    <th>Metode</th>
+                    <th>Tanggal Bayar</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in data_pembayaran %}
+                <tr>
+                    <td>{{ item.kode_bayar }}</td>
+
+                    <td>#{{ item.id_pengajuan }}</td>
+
+                    <td>
+                        Rp {{ "{:,.0f}".format(item.jumlah_bayar|float) }}
+                    </td>
+
+                    <td>{{ item.metode_pembayaran or '-' }}</td>
+
+                    <td>
+                        {{ item.tanggal_bayar.strftime('%d-%m-%Y %H:%M') if item.tanggal_bayar else '-' }}
+                    </td>
+
+                    <td>
+                        <span class="status">
+                            {{ item.status_pembayaran }}
+                        </span>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="empty-data">
+                        Belum ada pembayaran.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+
+{% elif halaman == 'pengiriman' %}
+
+<div class="page-heading">
+    <h1>Monitoring Pengiriman</h1>
+    <p>Daftar pengiriman dokumen kepada masyarakat.</p>
+</div>
+
+<div class="card">
+    <div class="table-wrapper">
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>ID Pengajuan</th>
+                    <th>Nomor Resi</th>
+                    <th>Kurir</th>
+                    <th>Alamat Tujuan</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in data_pengiriman %}
+                <tr>
+                    <td>#{{ item.id_pengajuan }}</td>
+                    <td>{{ item.no_resi or '-' }}</td>
+                    <td>{{ item.kurir or '-' }}</td>
+                    <td>{{ item.alamat_tujuan }}</td>
+
+                    <td>
+                        <span class="status">
+                            {{ item.status_pengiriman }}
+                        </span>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="empty-data">
+                        Belum ada data pengiriman.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+{% endif %}
+
+{% endblock %}

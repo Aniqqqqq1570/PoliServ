@@ -1,0 +1,200 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Masuk - PoliServ{% endblock %}
+
+{% block extra_css %}
+<style>
+    .login-wrapper {
+        min-height: 570px;
+        display: grid;
+        grid-template-columns: 1fr 440px;
+        border: 1px solid #293640;
+        background: #101820;
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    .login-info {
+        padding: 55px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-right: 1px solid #293640;
+    }
+
+    .info-label {
+        color: #B7F23B;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+    }
+
+    .login-info h1 {
+        max-width: 480px;
+        font-size: 38px;
+        line-height: 1.3;
+        letter-spacing: -1.5px;
+        margin: 20px 0;
+    }
+
+    .login-info h1 span {
+        color: #B7F23B;
+    }
+
+    .login-info p {
+        color: #94A3B8;
+        font-size: 13px;
+        line-height: 1.9;
+        max-width: 430px;
+    }
+
+    .info-bottom {
+        border-top: 1px solid #293640;
+        padding-top: 20px;
+        color: #64748B;
+        font-size: 11px;
+    }
+
+    .login-form {
+        padding: 48px 38px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .login-form h2 {
+        font-size: 24px;
+        margin-bottom: 9px;
+    }
+
+    .login-form .subtitle {
+        color: #8998A5;
+        font-size: 12px;
+        margin-bottom: 32px;
+        line-height: 1.7;
+    }
+
+    .login-form .btn {
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    .register-link {
+        text-align: center;
+        color: #8998A5;
+        font-size: 12px;
+        margin-top: 25px;
+    }
+
+    .register-link a {
+        color: #B7F23B;
+        font-weight: 700;
+    }
+
+    @media (max-width: 850px) {
+        .login-wrapper {
+            grid-template-columns: 1fr;
+        }
+
+        .login-info {
+            padding: 35px;
+            min-height: 280px;
+        }
+
+        .login-form {
+            padding: 35px;
+        }
+
+        .login-info h1 {
+            font-size: 30px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .login-info, .login-form {
+            padding: 25px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="login-wrapper">
+
+    <section class="login-info">
+
+        <div>
+            <span class="info-label">POLISERV / AKSES PENGGUNA</span>
+
+            <h1>
+                Selamat datang kembali di
+                <span>PoliServ.</span>
+            </h1>
+
+            <p>
+                Masuk ke akun untuk mengakses layanan perpanjangan
+                SIM, pengesahan STNK, pembayaran, dan pemantauan
+                status pengajuan.
+            </p>
+        </div>
+
+        <div class="info-bottom">
+            Sistem Layanan Digital SIM dan STNK
+        </div>
+
+    </section>
+
+    <section class="login-form">
+
+        <h2>Masuk ke akun</h2>
+
+        <p class="subtitle">
+            Masukkan email dan password yang telah terdaftar.
+        </p>
+
+        <form method="POST" action="{{ url_for('auth.login') }}">
+
+            <div class="form-group">
+                <label for="email">Alamat Email</label>
+                <input
+                    type="email"
+                    name="email"
+                    id="email"
+                    class="form-control"
+                    placeholder="nama@email.com"
+                    required
+                    autocomplete="email"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    id="password"
+                    class="form-control"
+                    placeholder="Masukkan password"
+                    required
+                    autocomplete="current-password"
+                >
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Masuk
+            </button>
+
+        </form>
+
+        <div class="register-link">
+            Belum memiliki akun?
+            <a href="{{ url_for('auth.register') }}">Daftar sekarang</a>
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

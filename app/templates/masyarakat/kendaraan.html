@@ -1,0 +1,316 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Data Kendaraan - PoliServ{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-heading {
+        margin-bottom: 28px;
+    }
+
+    .page-heading h1 {
+        font-size: 25px;
+        margin-bottom: 8px;
+        color: #F1F5F9;
+    }
+
+    .page-heading p {
+        color: #94A3B8;
+        font-size: 13px;
+    }
+
+    .vehicle-layout {
+        display: grid;
+        grid-template-columns: 330px minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+    }
+
+    .vehicle-form,
+    .vehicle-list {
+        background: #101820;
+        border: 1px solid #293640;
+        border-radius: 5px;
+        padding: 24px;
+        min-width: 0;
+    }
+
+    .vehicle-form h2,
+    .vehicle-list h2 {
+        font-size: 16px;
+        margin-bottom: 8px;
+        color: #F1F5F9;
+    }
+
+    .section-description {
+        color: #8998A5;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 24px;
+    }
+
+    .vehicle-form .btn {
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    .vehicle-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+    }
+
+    .vehicle-table th,
+    .vehicle-table td {
+        padding: 14px 12px;
+        text-align: left;
+        border-bottom: 1px solid #293640;
+        white-space: nowrap;
+    }
+
+    .vehicle-table th {
+        color: #94A3B8;
+        font-weight: 600;
+        background: #16242D;
+    }
+
+    .vehicle-table td {
+        color: #D5DEE5;
+    }
+
+    .vehicle-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .plate-number {
+        color: #B7F23B !important;
+        font-weight: 600;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    .delete-btn {
+        background: transparent;
+        color: #F87171;
+        border: 1px solid #713B40;
+        padding: 7px 11px;
+        border-radius: 4px;
+        font-size: 11px;
+        cursor: pointer;
+    }
+
+    .delete-btn:hover {
+        background: #3B2025;
+    }
+
+    .table-empty {
+        text-align: center;
+        padding: 35px 15px;
+        color: #8998A5;
+        font-size: 12px;
+    }
+
+    .form-note {
+        color: #8998A5;
+        font-size: 11px;
+        line-height: 1.6;
+        margin-top: 6px;
+    }
+
+    input.uppercase {
+        text-transform: uppercase;
+    }
+
+    @media (max-width: 900px) {
+        .vehicle-layout {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .vehicle-form,
+        .vehicle-list {
+            padding: 18px;
+        }
+
+        .page-heading h1 {
+            font-size: 22px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Data Kendaraan</h1>
+    <p>Kelola informasi kendaraan yang terdaftar pada akun Anda.</p>
+</div>
+
+<div class="vehicle-layout">
+
+    <section class="vehicle-form">
+
+        <h2>Tambah Kendaraan</h2>
+
+        <p class="section-description">
+            Masukkan data kendaraan sesuai dengan dokumen kendaraan.
+        </p>
+
+        <form method="POST" action="{{ url_for('masyarakat.tambah_kendaraan') }}">
+
+            <div class="form-group">
+                <label for="no_polisi">Nomor Polisi</label>
+                <input
+                    type="text"
+                    name="no_polisi"
+                    id="no_polisi"
+                    class="form-control uppercase"
+                    placeholder="Contoh: H 1234 AB"
+                    maxlength="15"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="no_rangka">Nomor Rangka</label>
+                <input
+                    type="text"
+                    name="no_rangka"
+                    id="no_rangka"
+                    class="form-control uppercase"
+                    placeholder="Masukkan nomor rangka"
+                    maxlength="50"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="no_mesin">Nomor Mesin</label>
+                <input
+                    type="text"
+                    name="no_mesin"
+                    id="no_mesin"
+                    class="form-control uppercase"
+                    placeholder="Masukkan nomor mesin"
+                    maxlength="50"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="merk_tipe">Merk dan Tipe</label>
+                <input
+                    type="text"
+                    name="merk_tipe"
+                    id="merk_tipe"
+                    class="form-control"
+                    placeholder="Contoh: Honda Vario 160"
+                    maxlength="100"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="tahun_pembuatan">Tahun Pembuatan</label>
+                <input
+                    type="number"
+                    name="tahun_pembuatan"
+                    id="tahun_pembuatan"
+                    class="form-control"
+                    placeholder="Contoh: 2023"
+                    min="1900"
+                    max="{{ now_year if now_year else 2100 }}"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="warna">Warna Kendaraan</label>
+                <input
+                    type="text"
+                    name="warna"
+                    id="warna"
+                    class="form-control"
+                    placeholder="Contoh: Hitam"
+                    maxlength="30"
+                >
+            </div>
+
+            <p class="form-note">
+                Pastikan nomor polisi, rangka, dan mesin sesuai dengan dokumen kendaraan.
+            </p>
+
+            <button type="submit" class="btn btn-primary">
+                Simpan Kendaraan
+            </button>
+
+        </form>
+
+    </section>
+
+    <section class="vehicle-list">
+
+        <h2>Daftar Kendaraan Saya</h2>
+
+        <p class="section-description">
+            Data kendaraan yang sudah Anda tambahkan.
+        </p>
+
+        <div class="table-wrapper">
+
+            <table class="vehicle-table">
+                <thead>
+                    <tr>
+                        <th>Nomor Polisi</th>
+                        <th>Merk / Tipe</th>
+                        <th>Nomor Rangka</th>
+                        <th>Nomor Mesin</th>
+                        <th>Tahun</th>
+                        <th>Warna</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for kendaraan in data_kendaraan %}
+                    <tr>
+                        <td class="plate-number">{{ kendaraan.no_polisi }}</td>
+                        <td>{{ kendaraan.merk_tipe or '-' }}</td>
+                        <td>{{ kendaraan.no_rangka }}</td>
+                        <td>{{ kendaraan.no_mesin }}</td>
+                        <td>{{ kendaraan.tahun_pembuatan or '-' }}</td>
+                        <td>{{ kendaraan.warna or '-' }}</td>
+
+                        <td>
+                            <form
+                                method="POST"
+                                action="{{ url_for('masyarakat.hapus_kendaraan', id_kendaraan=kendaraan.id_kendaraan) }}"
+                                onsubmit="return confirm('Yakin ingin menghapus kendaraan ini?');"
+                            >
+                                <button type="submit" class="delete-btn">
+                                    Hapus
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7">
+                            <div class="table-empty">
+                                Belum ada kendaraan yang ditambahkan.
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

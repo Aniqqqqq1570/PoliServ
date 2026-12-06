@@ -1,0 +1,412 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Pengajuan Layanan - PoliServ{% endblock %}
+
+{% block extra_css %}
+<style>
+    .pengajuan-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 320px;
+        gap: 22px;
+        align-items: start;
+    }
+
+    .section-title {
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+
+    .section-description {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-bottom: 22px;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .form-control {
+        width: 100%;
+    }
+
+    .service-option {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .service-option label {
+        display: block;
+        cursor: pointer;
+    }
+
+    .service-option input {
+        display: none;
+    }
+
+    .service-box {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        padding: 16px;
+        border-radius: 4px;
+        transition: 0.15s;
+        height: 100%;
+    }
+
+    .service-option input:checked + .service-box {
+        border-color: var(--accent);
+        background: rgba(183, 242, 59, 0.06);
+    }
+
+    .service-name {
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .service-info {
+        color: var(--text-muted);
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .service-price {
+        margin-top: 12px;
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 14px;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+    }
+
+    .summary-row:last-child {
+        border-bottom: none;
+    }
+
+    .summary-label {
+        color: var(--text-muted);
+    }
+
+    .summary-value {
+        font-weight: 600;
+        text-align: right;
+    }
+
+    .summary-total {
+        font-size: 17px;
+        color: var(--accent);
+        font-weight: 700;
+    }
+
+    .notice {
+        padding: 13px;
+        background: var(--surface);
+        border-left: 3px solid var(--accent);
+        color: var(--text-muted);
+        font-size: 12px;
+        line-height: 1.7;
+        margin-top: 18px;
+    }
+
+    .empty-data {
+        text-align: center;
+        padding: 25px 15px;
+        color: var(--text-muted);
+        font-size: 13px;
+    }
+
+    .empty-data a {
+        color: var(--accent);
+        text-decoration: none;
+    }
+
+    @media (max-width: 850px) {
+        .pengajuan-layout {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 500px) {
+        .service-option {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h1>Pengajuan Layanan</h1>
+        <p>Ajukan layanan administrasi kendaraan melalui PoliServ.</p>
+    </div>
+</div>
+
+
+{% if data_sim or data_kendaraan %}
+
+<div class="pengajuan-layout">
+
+    <div class="card">
+
+        <h3 class="section-title">Formulir Pengajuan</h3>
+
+        <p class="section-description">
+            Lengkapi informasi berikut untuk membuat pengajuan layanan.
+        </p>
+
+        <form
+            action="{{ url_for('masyarakat.tambah_pengajuan') }}"
+            method="POST"
+            id="formPengajuan"
+        >
+
+            <div class="form-group">
+
+                <label>Jenis Layanan</label>
+
+                <div class="service-option">
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="jenis_layanan"
+                            value="Perpanjangan SIM"
+                            checked
+                            onchange="ubahLayanan()"
+                        >
+
+                        <div class="service-box">
+                            <div class="service-name">Perpanjangan SIM</div>
+
+                            <div class="service-info">
+                                Pengajuan perpanjangan masa berlaku Surat Izin Mengemudi.
+                            </div>
+
+                            <div class="service-price">Rp150.000</div>
+                        </div>
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="jenis_layanan"
+                            value="Pengesahan STNK"
+                            onchange="ubahLayanan()"
+                        >
+
+                        <div class="service-box">
+                            <div class="service-name">Pengesahan STNK</div>
+
+                            <div class="service-info">
+                                Pengajuan pengesahan administrasi kendaraan bermotor.
+                            </div>
+
+                            <div class="service-price">Rp100.000</div>
+                        </div>
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group" id="pilihanSim">
+
+                <label for="id_sim">Pilih Data SIM</label>
+
+                <select
+                    name="id_sim"
+                    id="id_sim"
+                    class="form-control"
+                >
+
+                    <option value="">-- Pilih SIM --</option>
+
+                    {% for sim in data_sim %}
+                    <option value="{{ sim.id_sim }}">
+                        {{ sim.nomor_sim }} - {{ sim.jenis_sim }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group" id="pilihanKendaraan" style="display: none;">
+
+                <label for="id_kendaraan">Pilih Kendaraan</label>
+
+                <select
+                    name="id_kendaraan"
+                    id="id_kendaraan"
+                    class="form-control"
+                    disabled
+                >
+
+                    <option value="">-- Pilih Kendaraan --</option>
+
+                    {% for kendaraan in data_kendaraan %}
+                    <option value="{{ kendaraan.id_kendaraan }}">
+                        {{ kendaraan.no_polisi }} - {{ kendaraan.merk_tipe }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="notice">
+                Pastikan data SIM atau kendaraan sudah benar sebelum mengirim pengajuan.
+                Pengajuan yang berhasil dibuat akan masuk ke halaman riwayat.
+            </div>
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+                style="width: 100%; margin-top: 20px;"
+            >
+                Kirim Pengajuan
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <div class="card">
+
+        <h3 class="section-title">Ringkasan Biaya</h3>
+
+        <p class="section-description">
+            Informasi biaya berdasarkan layanan yang dipilih.
+        </p>
+
+        <div class="summary-row">
+            <span class="summary-label">Jenis layanan</span>
+            <span class="summary-value" id="ringkasanLayanan">
+                Perpanjangan SIM
+            </span>
+        </div>
+
+        <div class="summary-row">
+            <span class="summary-label">Biaya layanan</span>
+            <span class="summary-value summary-total" id="ringkasanBiaya">
+                Rp150.000
+            </span>
+        </div>
+
+        <div class="notice">
+            Pembayaran akan dibuat otomatis setelah pengajuan berhasil.
+            Status pembayaran awal adalah Pending.
+        </div>
+
+    </div>
+
+</div>
+
+{% else %}
+
+<div class="card">
+
+    <div class="empty-data">
+        <h3 style="margin-bottom: 10px;">Data belum tersedia</h3>
+
+        <p style="margin-bottom: 15px;">
+            Kamu belum memiliki data SIM atau kendaraan yang dapat digunakan
+            untuk pengajuan layanan.
+        </p>
+
+        <a href="{{ url_for('masyarakat.sim') }}">
+            Tambahkan data SIM
+        </a>
+
+        <span style="margin: 0 8px;">|</span>
+
+        <a href="{{ url_for('masyarakat.kendaraan') }}">
+            Tambahkan kendaraan
+        </a>
+    </div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+    function ubahLayanan() {
+
+        const layanan = document.querySelector(
+            'input[name="jenis_layanan"]:checked'
+        ).value;
+
+        const pilihanSim = document.getElementById('pilihanSim');
+        const pilihanKendaraan = document.getElementById('pilihanKendaraan');
+
+        const selectSim = document.getElementById('id_sim');
+        const selectKendaraan = document.getElementById('id_kendaraan');
+
+        const ringkasanLayanan = document.getElementById('ringkasanLayanan');
+        const ringkasanBiaya = document.getElementById('ringkasanBiaya');
+
+        if (layanan === 'Perpanjangan SIM') {
+
+            pilihanSim.style.display = 'block';
+            pilihanKendaraan.style.display = 'none';
+
+            selectSim.disabled = false;
+            selectSim.required = true;
+
+            selectKendaraan.disabled = true;
+            selectKendaraan.required = false;
+            selectKendaraan.value = '';
+
+            ringkasanLayanan.textContent = 'Perpanjangan SIM';
+            ringkasanBiaya.textContent = 'Rp150.000';
+
+        } else {
+
+            pilihanSim.style.display = 'none';
+            pilihanKendaraan.style.display = 'block';
+
+            selectSim.disabled = true;
+            selectSim.required = false;
+            selectSim.value = '';
+
+            selectKendaraan.disabled = false;
+            selectKendaraan.required = true;
+
+            ringkasanLayanan.textContent = 'Pengesahan STNK';
+            ringkasanBiaya.textContent = 'Rp100.000';
+
+        }
+    }
+
+    ubahLayanan();
+</script>
+{% endblock %}

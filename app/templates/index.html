@@ -1,0 +1,467 @@
+
+{% extends 'base.html' %}
+
+{% block title %}PoliServ - Layanan Digital SIM & STNK{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 60px;
+        align-items: center;
+        padding: 75px 0 85px;
+    }
+
+    .hero-label {
+        display: inline-block;
+        color: #B7F23B;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 22px;
+    }
+
+    .hero h1 {
+        font-size: clamp(36px, 5vw, 57px);
+        line-height: 1.15;
+        letter-spacing: -2px;
+        margin-bottom: 22px;
+        max-width: 650px;
+    }
+
+    .hero h1 span {
+        color: #B7F23B;
+    }
+
+    .hero-description {
+        color: #94A3B8;
+        font-size: 15px;
+        line-height: 1.9;
+        max-width: 530px;
+        margin-bottom: 30px;
+    }
+
+    .hero-actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    .hero-note {
+        margin-top: 35px;
+        padding-top: 20px;
+        border-top: 1px solid #293944;
+        color: #64748B;
+        font-size: 12px;
+    }
+
+    .hero-panel {
+        background: #101D26;
+        border: 1px solid #293944;
+        border-radius: 14px;
+        padding: 30px;
+    }
+
+    .panel-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #293944;
+        margin-bottom: 24px;
+    }
+
+    .panel-top small {
+        color: #94A3B8;
+        font-size: 11px;
+    }
+
+    .panel-top strong {
+        font-size: 14px;
+    }
+
+    .service-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 20px 0;
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .service-number {
+        color: #B7F23B;
+        font-size: 13px;
+        font-weight: 800;
+        min-width: 25px;
+    }
+
+    .service-item h3 {
+        font-size: 15px;
+        margin-bottom: 7px;
+    }
+
+    .service-item p {
+        color: #94A3B8;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .section {
+        padding: 65px 0;
+        border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .section-heading {
+        max-width: 600px;
+        margin-bottom: 35px;
+    }
+
+    .section-heading small {
+        color: #B7F23B;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+        font-size: 30px;
+        margin: 12px 0;
+        letter-spacing: -1px;
+    }
+
+    .section-heading p {
+        color: #94A3B8;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .service-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .service-card {
+        padding: 30px;
+        background: #101D26;
+        border: 1px solid #293944;
+        border-radius: 12px;
+        transition: border-color 0.2s;
+    }
+
+    .service-card:hover {
+        border-color: #B7F23B;
+    }
+
+    .service-card .service-tag {
+        color: #B7F23B;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .service-card h3 {
+        font-size: 21px;
+        margin: 15px 0 12px;
+    }
+
+    .service-card p {
+        color: #94A3B8;
+        font-size: 13px;
+        line-height: 1.8;
+        margin-bottom: 25px;
+    }
+
+    .service-link {
+        color: #B7F23B;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 25px;
+    }
+
+    .step {
+        border-top: 2px solid #293944;
+        padding-top: 20px;
+    }
+
+    .step-number {
+        color: #B7F23B;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .step h3 {
+        font-size: 15px;
+        margin: 12px 0 9px;
+    }
+
+    .step p {
+        color: #94A3B8;
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .closing {
+        background: #16242D;
+        border: 1px solid #293944;
+        border-radius: 13px;
+        padding: 38px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 25px;
+        margin: 30px 0 60px;
+    }
+
+    .closing h2 {
+        font-size: 23px;
+        margin-bottom: 8px;
+    }
+
+    .closing p {
+        color: #94A3B8;
+        font-size: 13px;
+    }
+
+    @media (max-width: 850px) {
+        .hero {
+            grid-template-columns: 1fr;
+            gap: 35px;
+            padding: 50px 0;
+        }
+
+        .steps {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 600px) {
+        .service-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .steps {
+            grid-template-columns: 1fr;
+        }
+
+        .closing {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 25px;
+        }
+
+        .hero h1 {
+            font-size: 37px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div>
+        <span class="hero-label">Portal Layanan Digital</span>
+
+        <h1>
+            Urus SIM dan STNK
+            <span>lebih praktis.</span>
+        </h1>
+
+        <p class="hero-description">
+            PoliServ menyediakan layanan pengajuan perpanjangan SIM
+            dan pengesahan STNK secara digital. Ajukan layanan,
+            lengkapi persyaratan, dan pantau prosesnya melalui
+            satu platform.
+        </p>
+
+        <div class="hero-actions">
+            {% if current_user.is_authenticated %}
+                {% if current_user.role == 'masyarakat' %}
+                    <a href="{{ url_for('masyarakat.dashboard') }}" class="btn btn-primary">
+                        Buka Dashboard
+                    </a>
+                {% elif current_user.role == 'petugas' %}
+                    <a href="{{ url_for('petugas.dashboard') }}" class="btn btn-primary">
+                        Buka Dashboard
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('admin.dashboard') }}" class="btn btn-primary">
+                        Buka Dashboard
+                    </a>
+                {% endif %}
+            {% else %}
+                <a href="{{ url_for('auth.register') }}" class="btn btn-primary">
+                    Mulai Pengajuan
+                </a>
+
+                <a href="{{ url_for('auth.login') }}" class="btn btn-secondary">
+                    Masuk ke Akun
+                </a>
+            {% endif %}
+        </div>
+
+        <div class="hero-note">
+            Sistem simulasi layanan publik digital untuk pengelolaan SIM dan STNK.
+        </div>
+    </div>
+
+    <div class="hero-panel">
+
+        <div class="panel-top">
+            <div>
+                <small>POLISERV / LAYANAN</small>
+                <br>
+                <strong>Daftar Layanan</strong>
+            </div>
+            <span class="badge">Digital</span>
+        </div>
+
+        <div class="service-item">
+            <span class="service-number">01</span>
+            <div>
+                <h3>Perpanjangan SIM</h3>
+                <p>Pengajuan perpanjangan SIM dengan tahapan pemeriksaan kesehatan dan psikologi.</p>
+            </div>
+        </div>
+
+        <div class="service-item">
+            <span class="service-number">02</span>
+            <div>
+                <h3>Pengesahan STNK</h3>
+                <p>Pengajuan layanan pengesahan STNK kendaraan yang terdaftar.</p>
+            </div>
+        </div>
+
+        <div class="service-item">
+            <span class="service-number">03</span>
+            <div>
+                <h3>Pemantauan Pengajuan</h3>
+                <p>Melihat status proses, pembayaran, dan pengiriman dokumen.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="section-heading">
+        <small>Layanan Kami</small>
+        <h2>Pilih layanan yang dibutuhkan</h2>
+        <p>
+            Gunakan layanan sesuai kebutuhan administrasi kendaraan
+            dan pastikan data yang dimasukkan sudah benar.
+        </p>
+    </div>
+
+    <div class="service-grid">
+
+        <div class="service-card">
+            <span class="service-tag">LAYANAN 01</span>
+            <h3>Perpanjangan SIM</h3>
+            <p>
+                Kelola pengajuan perpanjangan Surat Izin Mengemudi.
+                Proses mencakup pemeriksaan E-Rikkes, E-PPSI,
+                pembayaran, dan pengiriman.
+            </p>
+            <a href="{{ url_for('auth.login') if not current_user.is_authenticated else url_for('masyarakat.sim') }}"
+               class="service-link">
+                Akses layanan →
+            </a>
+        </div>
+
+        <div class="service-card">
+            <span class="service-tag">LAYANAN 02</span>
+            <h3>Pengesahan STNK</h3>
+            <p>
+                Ajukan pengesahan Surat Tanda Nomor Kendaraan
+                dengan menggunakan data kendaraan yang sudah
+                didaftarkan pada akun.
+            </p>
+            <a href="{{ url_for('auth.login') if not current_user.is_authenticated else url_for('masyarakat.kendaraan') }}"
+               class="service-link">
+                Akses layanan →
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="section-heading">
+        <small>Alur Pelayanan</small>
+        <h2>Bagaimana PoliServ bekerja?</h2>
+        <p>
+            Setiap pengajuan mengikuti tahapan yang jelas agar
+            pengguna dapat mengetahui proses layanan.
+        </p>
+    </div>
+
+    <div class="steps">
+
+        <div class="step">
+            <span class="step-number">01 / AKUN</span>
+            <h3>Daftar dan masuk</h3>
+            <p>Buat akun dan lengkapi informasi identitas diri.</p>
+        </div>
+
+        <div class="step">
+            <span class="step-number">02 / PENGAJUAN</span>
+            <h3>Pilih layanan</h3>
+            <p>Pilih SIM atau STNK, lalu masukkan data yang diperlukan.</p>
+        </div>
+
+        <div class="step">
+            <span class="step-number">03 / PROSES</span>
+            <h3>Verifikasi dan bayar</h3>
+            <p>Petugas memeriksa pengajuan dan pengguna menyelesaikan pembayaran.</p>
+        </div>
+
+        <div class="step">
+            <span class="step-number">04 / SELESAI</span>
+            <h3>Pantau hasil</h3>
+            <p>Pantau status penyelesaian dan pengiriman dokumen.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<div class="closing">
+    <div>
+        <h2>Siap menggunakan PoliServ?</h2>
+        <p>Daftar akun untuk mulai menggunakan layanan digital.</p>
+    </div>
+
+    {% if current_user.is_authenticated %}
+        {% if current_user.role == 'masyarakat' %}
+            <a href="{{ url_for('masyarakat.dashboard') }}" class="btn btn-primary">
+                Buka Dashboard
+            </a>
+        {% else %}
+            <a href="{{ url_for('index') }}" class="btn btn-primary">
+                Kembali ke Beranda
+            </a>
+        {% endif %}
+    {% else %}
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary">
+            Daftar Sekarang
+        </a>
+    {% endif %}
+</div>
+
+{% endblock %}

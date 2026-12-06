@@ -1,0 +1,506 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Riwayat Layanan - PoliServ{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-heading {
+        margin-bottom: 25px;
+    }
+
+    .history-summary {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-bottom: 24px;
+    }
+
+    .summary-item {
+        background: #101820;
+        border: 1px solid #293640;
+        padding: 20px;
+        border-radius: 5px;
+    }
+
+    .summary-item span {
+        display: block;
+        color: #94A3B8;
+        font-size: 12px;
+    }
+
+    .summary-item strong {
+        display: block;
+        font-size: 25px;
+        margin-top: 9px;
+    }
+
+    .history-panel {
+        background: #101820;
+        border: 1px solid #293640;
+        border-radius: 5px;
+        padding: 22px;
+        margin-bottom: 22px;
+    }
+
+    .history-panel h2 {
+        font-size: 17px;
+        margin-bottom: 7px;
+    }
+
+    .section-description {
+        color: #8998A5;
+        font-size: 12px;
+        margin-bottom: 20px;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    .history-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+    }
+
+    .history-table th,
+    .history-table td {
+        padding: 14px 12px;
+        text-align: left;
+        border-bottom: 1px solid #293640;
+        white-space: nowrap;
+    }
+
+    .history-table th {
+        background: #16242D;
+        color: #94A3B8;
+        font-weight: 600;
+    }
+
+    .history-table td {
+        color: #D5DEE5;
+    }
+
+    .history-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .status {
+        display: inline-block;
+        padding: 5px 9px;
+        border-radius: 3px;
+        font-size: 11px;
+        font-weight: 600;
+        background: #25333C;
+        color: #CBD5E1;
+    }
+
+    .status-selesai,
+    .status-lunas,
+    .status-sampai {
+        background: #19382F;
+        color: #6EE7B7;
+    }
+
+    .status-ditolak,
+    .status-gagal,
+    .status-expired {
+        background: #3B2025;
+        color: #FCA5A5;
+    }
+
+    .status-diproses,
+    .status-pending,
+    .status-draf,
+    .status-dikirim,
+    .status-perjalanan {
+        background: #39351F;
+        color: #FDE68A;
+    }
+
+    .empty-data {
+        text-align: center;
+        padding: 35px 15px;
+    }
+
+    .empty-data h3 {
+        font-size: 15px;
+        margin-bottom: 8px;
+    }
+
+    .empty-data p {
+        color: #8998A5;
+        font-size: 12px;
+        margin-bottom: 15px;
+    }
+
+    .empty-data a {
+        color: #B7F23B;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .payment-code {
+        font-weight: 700;
+        color: #B7F23B;
+    }
+
+    .detail-text {
+        color: #94A3B8;
+        font-size: 11px;
+        margin-top: 4px;
+    }
+
+    .tracking-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .tracking-item {
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        gap: 15px;
+        padding: 13px 0;
+        border-bottom: 1px solid #293640;
+    }
+
+    .tracking-item:last-child {
+        border-bottom: none;
+    }
+
+    .tracking-label {
+        color: #94A3B8;
+        font-size: 12px;
+    }
+
+    .tracking-value {
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .total-payment {
+        color: #B7F23B;
+        font-weight: 700;
+    }
+
+    @media (max-width: 650px) {
+        .history-summary {
+            grid-template-columns: 1fr;
+        }
+
+        .history-panel {
+            padding: 16px;
+        }
+
+        .tracking-item {
+            grid-template-columns: 1fr;
+            gap: 5px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <h1>Riwayat Layanan</h1>
+        <p>Pantau seluruh pengajuan layanan yang pernah Anda buat.</p>
+    </div>
+</div>
+
+
+{% set total_pengajuan = data_pengajuan|length %}
+{% set total_selesai = data_pengajuan|selectattr('status_pengajuan', 'equalto', 'Selesai')|list|length %}
+{% set total_diproses = data_pengajuan|selectattr('status_pengajuan', 'equalto', 'Diproses')|list|length %}
+
+
+<!-- RINGKASAN -->
+
+<div class="history-summary">
+
+    <div class="summary-item">
+        <span>Total Pengajuan</span>
+        <strong>{{ total_pengajuan }}</strong>
+    </div>
+
+    <div class="summary-item">
+        <span>Sedang Diproses</span>
+        <strong>{{ total_diproses }}</strong>
+    </div>
+
+    <div class="summary-item">
+        <span>Selesai</span>
+        <strong>{{ total_selesai }}</strong>
+    </div>
+
+</div>
+
+
+<!-- DAFTAR PENGAJUAN -->
+
+<section class="history-panel">
+
+    <h2>Daftar Pengajuan</h2>
+
+    <p class="section-description">
+        Daftar layanan yang pernah diajukan melalui akun Anda.
+    </p>
+
+    <div class="table-wrapper">
+
+        <table class="history-table">
+
+            <thead>
+                <tr>
+                    <th>ID Pengajuan</th>
+                    <th>Jenis Layanan</th>
+                    <th>Tanggal Pengajuan</th>
+                    <th>Status Pengajuan</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for pengajuan in data_pengajuan %}
+
+                <tr>
+                    <td>#{{ pengajuan.id_pengajuan }}</td>
+
+                    <td>{{ pengajuan.jenis_layanan }}</td>
+
+                    <td>
+                        {{ pengajuan.tanggal_pengajuan.strftime('%d-%m-%Y') if pengajuan.tanggal_pengajuan else '-' }}
+                    </td>
+
+                    <td>
+                        {% set status = pengajuan.status_pengajuan %}
+
+                        <span class="status
+                            {% if status == 'Selesai' %}status-selesai
+                            {% elif status == 'Ditolak' %}status-ditolak
+                            {% elif status == 'Diproses' %}status-diproses
+                            {% elif status == 'Draf' %}status-draf
+                            {% endif %}">
+                            {{ status }}
+                        </span>
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="4">
+                        <div class="empty-data">
+                            <h3>Belum Ada Pengajuan</h3>
+                            <p>Anda belum pernah mengajukan layanan melalui PoliServ.</p>
+
+                            <a href="{{ url_for('masyarakat.pengajuan') }}">
+                                Buat Pengajuan Sekarang
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- RIWAYAT PEMBAYARAN -->
+
+<section class="history-panel">
+
+    <h2>Riwayat Pembayaran</h2>
+
+    <p class="section-description">
+        Informasi pembayaran dari pengajuan layanan Anda.
+    </p>
+
+    <div class="table-wrapper">
+
+        <table class="history-table">
+
+            <thead>
+                <tr>
+                    <th>Kode Pembayaran</th>
+                    <th>ID Pengajuan</th>
+                    <th>Jumlah</th>
+                    <th>Metode</th>
+                    <th>Status</th>
+                    <th>Tanggal Pembayaran</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for pembayaran in data_pembayaran %}
+
+                <tr>
+
+                    <td>
+                        <span class="payment-code">
+                            {{ pembayaran.kode_bayar }}
+                        </span>
+                    </td>
+
+                    <td>
+                        #{{ pembayaran.pengajuan.id_pengajuan if pembayaran.pengajuan else '-' }}
+                    </td>
+
+                    <td class="total-payment">
+                        Rp{{ "{:,.0f}".format(pembayaran.jumlah_bayar|float).replace(',', '.') }}
+                    </td>
+
+                    <td>
+                        {{ pembayaran.metode_pembayaran or '-' }}
+                    </td>
+
+                    <td>
+                        {% set status = pembayaran.status_pembayaran %}
+
+                        <span class="status
+                            {% if status == 'Lunas' %}status-lunas
+                            {% elif status == 'Gagal' %}status-gagal
+                            {% elif status == 'Expired' %}status-expired
+                            {% else %}status-pending
+                            {% endif %}">
+                            {{ status }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {{ pembayaran.tanggal_bayar.strftime('%d-%m-%Y %H:%M') if pembayaran.tanggal_bayar else '-' }}
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="6">
+                        <div class="empty-data">
+                            <h3>Belum Ada Pembayaran</h3>
+                            <p>Belum ada data pembayaran untuk pengajuan Anda.</p>
+                        </div>
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- STATUS PENGIRIMAN -->
+
+<section class="history-panel">
+
+    <h2>Status Pengiriman</h2>
+
+    <p class="section-description">
+        Pantau proses pengiriman dokumen SIM atau STNK Anda.
+    </p>
+
+    <div class="table-wrapper">
+
+        <table class="history-table">
+
+            <thead>
+                <tr>
+                    <th>ID Pengajuan</th>
+                    <th>Nomor Resi</th>
+                    <th>Kurir</th>
+                    <th>Alamat Tujuan</th>
+                    <th>Status Pengiriman</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for pengajuan in data_pengajuan %}
+
+                    {% for pengiriman in pengajuan.pengiriman %}
+
+                    <tr>
+
+                        <td>
+                            #{{ pengajuan.id_pengajuan }}
+                        </td>
+
+                        <td>
+                            {{ pengiriman.no_resi or '-' }}
+                        </td>
+
+                        <td>
+                            {{ pengiriman.kurir or '-' }}
+                        </td>
+
+                        <td>
+                            {{ pengiriman.alamat_tujuan }}
+                        </td>
+
+                        <td>
+                            {% set status = pengiriman.status_pengiriman %}
+
+                            <span class="status
+                                {% if status == 'Sampai' %}status-sampai
+                                {% elif status == 'Dikirim' %}status-dikirim
+                                {% elif status == 'Dalam Perjalanan' %}status-perjalanan
+                                {% else %}status-diproses
+                                {% endif %}">
+                                {{ status }}
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                {% endfor %}
+
+                {% set jumlah_pengiriman = namespace(total=0) %}
+
+                {% for pengajuan in data_pengajuan %}
+                    {% for pengiriman in pengajuan.pengiriman %}
+                        {% set jumlah_pengiriman.total = jumlah_pengiriman.total + 1 %}
+                    {% endfor %}
+                {% endfor %}
+
+                {% if jumlah_pengiriman.total == 0 %}
+
+                <tr>
+                    <td colspan="5">
+                        <div class="empty-data">
+                            <h3>Belum Ada Pengiriman</h3>
+                            <p>Belum ada dokumen yang masuk ke proses pengiriman.</p>
+                        </div>
+                    </td>
+                </tr>
+
+                {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

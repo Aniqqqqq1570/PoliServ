@@ -1,0 +1,638 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Verifikasi Layanan - PoliServ{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-heading {
+        margin-bottom: 28px;
+    }
+
+    .page-heading .eyebrow {
+        color: #B7F23B;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.3px;
+    }
+
+    .page-heading h1 {
+        font-size: 25px;
+        margin: 12px 0 8px;
+        color: #F1F5F9;
+    }
+
+    .page-heading p {
+        color: #94A3B8;
+        font-size: 13px;
+    }
+
+    .section-title {
+        font-size: 17px;
+        margin-bottom: 16px;
+        color: #F1F5F9;
+    }
+
+    .panel {
+        background: #101820;
+        border: 1px solid #293640;
+        border-radius: 5px;
+        padding: 22px;
+        margin-bottom: 28px;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 14px 12px;
+        border-bottom: 1px solid #293640;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .data-table th {
+        color: #94A3B8;
+        background: #16242D;
+        font-weight: 600;
+    }
+
+    .data-table td {
+        color: #D5DEE5;
+    }
+
+    .data-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .status {
+        display: inline-block;
+        padding: 5px 9px;
+        border-radius: 3px;
+        background: #25333C;
+        color: #CBD5E1;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .status-pending {
+        background: #39351F;
+        color: #FDE68A;
+    }
+
+    .status-success {
+        background: #19382F;
+        color: #6EE7B7;
+    }
+
+    .status-rejected {
+        background: #3B2025;
+        color: #FCA5A5;
+    }
+
+    .action-form {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 230px;
+    }
+
+    .action-form .form-control {
+        min-width: 130px;
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    .small-btn {
+        border: 0;
+        border-radius: 4px;
+        background: #B7F23B;
+        color: #0B131B;
+        font-weight: 700;
+        font-size: 11px;
+        padding: 9px 12px;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    .small-btn:hover {
+        background: #A5DF2F;
+    }
+
+    .application-card {
+        background: #101820;
+        border: 1px solid #293640;
+        border-radius: 5px;
+        margin-bottom: 18px;
+        overflow: hidden;
+    }
+
+    .application-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        padding: 16px 20px;
+        background: #16242D;
+        border-bottom: 1px solid #293640;
+    }
+
+    .application-header strong {
+        font-size: 13px;
+        color: #F1F5F9;
+    }
+
+    .application-header span {
+        color: #94A3B8;
+        font-size: 11px;
+        line-height: 1.8;
+    }
+
+    .application-content {
+        padding: 20px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .action-section {
+        min-width: 0;
+        padding: 16px;
+        border: 1px solid #293640;
+        border-radius: 4px;
+    }
+
+    .action-section h3 {
+        font-size: 13px;
+        margin-bottom: 15px;
+        color: #B7F23B;
+    }
+
+    .action-section .form-group {
+        margin-bottom: 12px;
+    }
+
+    .action-section label {
+        font-size: 11px;
+    }
+
+    .action-section .form-control {
+        font-size: 12px;
+        padding: 9px 11px;
+    }
+
+    .action-section .small-btn {
+        width: 100%;
+        margin-top: 5px;
+    }
+
+    .current-info {
+        color: #94A3B8;
+        font-size: 11px;
+        margin-bottom: 14px;
+        line-height: 1.9;
+        overflow-wrap: anywhere;
+    }
+
+    .empty-data {
+        text-align: center;
+        color: #8998A5;
+        padding: 30px 15px;
+        font-size: 12px;
+    }
+
+    .closed-info {
+        color: #94A3B8;
+        background: #16242D;
+        padding: 15px;
+        font-size: 12px;
+        border-radius: 4px;
+        grid-column: 1 / -1;
+        line-height: 1.8;
+    }
+
+    .applicant-name {
+        color: #22B8A7 !important;
+        font-weight: 600;
+    }
+
+    .section-description {
+        color: #8998A5;
+        font-size: 12px;
+        margin-top: -8px;
+        margin-bottom: 20px;
+    }
+
+    @media (max-width: 750px) {
+        .application-content {
+            grid-template-columns: 1fr;
+        }
+
+        .application-header {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .panel {
+            padding: 16px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <span class="eyebrow">AREA PETUGAS</span>
+
+    <h1>Verifikasi dan Pengelolaan</h1>
+
+    <p>
+        Periksa data masyarakat dan kelola proses pengajuan layanan.
+    </p>
+</div>
+
+<!-- VERIFIKASI AKUN -->
+
+<section class="panel">
+
+    <h2 class="section-title">Verifikasi Akun Masyarakat</h2>
+
+    <p class="section-description">
+        Periksa kesesuaian identitas masyarakat sebelum layanan diproses.
+    </p>
+
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>NIK</th>
+                    <th>Nama Lengkap</th>
+                    <th>Email</th>
+                    <th>Nomor HP</th>
+                    <th>Status</th>
+                    <th>Tindakan</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for user in data_user %}
+                <tr>
+                    <td>{{ user.nik }}</td>
+                    <td>{{ user.nama_lengkap }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.no_hp }}</td>
+
+                    <td>
+                        {% if user.status_verifikasi == 'Terverifikasi' %}
+                            <span class="status status-success">Terverifikasi</span>
+                        {% elif user.status_verifikasi == 'Ditolak' %}
+                            <span class="status status-rejected">Ditolak</span>
+                        {% else %}
+                            <span class="status status-pending">
+                                {{ user.status_verifikasi }}
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if user.status_verifikasi == 'Belum Diverifikasi' %}
+                        <form
+                            method="POST"
+                            action="{{ url_for('petugas.verifikasi_user', id_user=user.id_user) }}"
+                            class="action-form"
+                        >
+                            <select
+                                name="status_verifikasi"
+                                class="form-control"
+                                required
+                            >
+                                <option value="Terverifikasi">Terima</option>
+                                <option value="Ditolak">Tolak</option>
+                            </select>
+
+                            <button type="submit" class="small-btn">
+                                Simpan
+                            </button>
+                        </form>
+                        {% else %}
+                            <span class="current-info">Sudah diperiksa</span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="6">
+                        <div class="empty-data">
+                            Tidak ada data masyarakat.
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- PENGELOLAAN PENGAJUAN -->
+
+<h2 class="section-title">Pengelolaan Pengajuan</h2>
+
+{% for pengajuan in data_pengajuan %}
+
+<div class="application-card">
+
+    <div class="application-header">
+        <div>
+            <strong>Pengajuan #{{ pengajuan.id_pengajuan }}</strong>
+            <br>
+            <span class="applicant-name">
+                {{ pengajuan.pemohon.nama_lengkap if pengajuan.pemohon else 'Data pemohon tidak ditemukan' }}
+            </span>
+        </div>
+
+        <div>
+            <span>{{ pengajuan.jenis_layanan }}</span>
+            <br>
+            <span>
+                {{ pengajuan.tanggal_pengajuan.strftime('%d-%m-%Y') if pengajuan.tanggal_pengajuan else '-' }}
+            </span>
+            <br>
+            <span class="status status-pending">
+                {{ pengajuan.status_pengajuan }}
+            </span>
+        </div>
+    </div>
+
+    <div class="application-content">
+
+        {% if pengajuan.status_pengajuan in ['Selesai', 'Ditolak'] %}
+
+            <div class="closed-info">
+                Pengajuan ini sudah {{ pengajuan.status_pengajuan|lower }}.
+                Data tidak dapat diubah kembali.
+            </div>
+
+        {% else %}
+
+            <!-- HASIL TES -->
+
+            <div class="action-section">
+                <h3>Hasil Tes</h3>
+
+                {% if pengajuan.jenis_layanan == 'Perpanjangan SIM' %}
+
+                    {% for jenis in ['E-Rikkes', 'E-PPSI'] %}
+                        {% set hasil = namespace(data=none) %}
+
+                        {% for tes in pengajuan.tes %}
+                            {% if tes.jenis_tes == jenis %}
+                                {% set hasil.data = tes %}
+                            {% endif %}
+                        {% endfor %}
+
+                        <div class="current-info">
+                            <strong>{{ jenis }}</strong>:
+                            {% if hasil.data %}
+                                {{ hasil.data.hasil_tes or 'Belum ada hasil' }}
+                                ({{ hasil.data.tanggal_tes.strftime('%d-%m-%Y') if hasil.data.tanggal_tes else '-' }})
+                            {% else %}
+                                Belum diperiksa
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('petugas.update_tes', id_pengajuan=pengajuan.id_pengajuan) }}"
+                    >
+                        <div class="form-group">
+                            <label>Jenis Tes</label>
+                            <select name="jenis_tes" class="form-control" required>
+                                <option value="E-Rikkes">E-Rikkes</option>
+                                <option value="E-PPSI">E-PPSI</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Hasil Tes</label>
+                            <select name="hasil_tes" class="form-control" required>
+                                <option value="Lulus">Lulus</option>
+                                <option value="Tidak Lulus">Tidak Lulus</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="small-btn">
+                            Simpan Hasil Tes
+                        </button>
+                    </form>
+
+                {% else %}
+                    <div class="current-info">
+                        Layanan ini tidak memerlukan tes kesehatan dan psikologi.
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- STATUS PENGAJUAN -->
+
+            <div class="action-section">
+                <h3>Status Pengajuan</h3>
+
+                <div class="current-info">
+                    Status saat ini:
+                    <span class="status status-pending">
+                        {{ pengajuan.status_pengajuan }}
+                    </span>
+                </div>
+
+                <form
+                    method="POST"
+                    action="{{ url_for('petugas.update_status_pengajuan', id_pengajuan=pengajuan.id_pengajuan) }}"
+                >
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select name="status_pengajuan" class="form-control" required>
+                            <option value="Diproses">Diproses</option>
+                            <option value="Selesai">Selesai</option>
+                            <option value="Ditolak">Ditolak</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="small-btn">
+                        Perbarui Status
+                    </button>
+                </form>
+            </div>
+
+            <!-- STATUS PEMBAYARAN -->
+
+            <div class="action-section">
+                <h3>Status Pembayaran</h3>
+
+                {% set pembayaran = namespace(data=none) %}
+
+                {% for item in pengajuan.pembayaran %}
+                    {% set pembayaran.data = item %}
+                {% endfor %}
+
+                <div class="current-info">
+                    {% if pembayaran.data %}
+                        Status:
+                        <strong>{{ pembayaran.data.status_pembayaran }}</strong>
+                        <br>
+                        Kode bayar: {{ pembayaran.data.kode_bayar }}
+                        <br>
+                        Jumlah:
+                        Rp{{ "{:,.0f}".format(pembayaran.data.jumlah_bayar|float) }}
+                    {% else %}
+                        Belum ada data pembayaran.
+                    {% endif %}
+                </div>
+
+                {% if pembayaran.data %}
+                <form
+                    method="POST"
+                    action="{{ url_for('petugas.update_pembayaran', id_pengajuan=pengajuan.id_pengajuan) }}"
+                >
+                    <div class="form-group">
+                        <label>Status Pembayaran</label>
+                        <select name="status_pembayaran" class="form-control" required>
+                            <option value="Pending">Pending</option>
+                            <option value="Lunas">Lunas</option>
+                            <option value="Expired">Expired</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="small-btn">
+                        Perbarui Pembayaran
+                    </button>
+                </form>
+                {% endif %}
+            </div>
+
+            <!-- DATA PENGIRIMAN -->
+
+            <div class="action-section">
+                <h3>Pengiriman Dokumen</h3>
+
+                {% set pengiriman = namespace(data=none) %}
+
+                {% for item in pengajuan.pengiriman %}
+                    {% set pengiriman.data = item %}
+                {% endfor %}
+
+                {% if pengiriman.data %}
+                    <div class="current-info">
+                        Nomor resi: {{ pengiriman.data.no_resi or '-' }}
+                        <br>
+                        Kurir: {{ pengiriman.data.kurir or '-' }}
+                        <br>
+                        Status: {{ pengiriman.data.status_pengiriman }}
+                        <br>
+                        Alamat: {{ pengiriman.data.alamat_tujuan }}
+                    </div>
+                {% else %}
+                    <div class="current-info">
+                        Belum ada data pengiriman.
+                    </div>
+                {% endif %}
+
+                {% if pengajuan.status_pengajuan == 'Diproses' and pembayaran.data and pembayaran.data.status_pembayaran == 'Lunas' and (not pengiriman.data or pengiriman.data.status_pengiriman != 'Sampai') %}
+
+                <form
+                    method="POST"
+                    action="{{ url_for('petugas.update_pengiriman', id_pengajuan=pengajuan.id_pengajuan) }}"
+                >
+                    <div class="form-group">
+                        <label>Nomor Resi</label>
+                        <input
+                            type="text"
+                            name="no_resi"
+                            class="form-control"
+                            placeholder="Masukkan nomor resi"
+                            value="{{ pengiriman.data.no_resi if pengiriman.data else '' }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label>Kurir</label>
+                        <input
+                            type="text"
+                            name="kurir"
+                            class="form-control"
+                            placeholder="Nama jasa pengiriman"
+                            value="{{ pengiriman.data.kurir if pengiriman.data else '' }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label>Alamat Tujuan</label>
+                        <textarea
+                            name="alamat_tujuan"
+                            class="form-control"
+                            rows="2"
+                            placeholder="Alamat penerima"
+                            required
+                        >{{ pengiriman.data.alamat_tujuan if pengiriman.data else '' }}</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Status Pengiriman</label>
+                        <select name="status_pengiriman" class="form-control" required>
+                            {% for status in ['Diproses', 'Dikirim', 'Dalam Perjalanan', 'Sampai'] %}
+                                <option
+                                    value="{{ status }}"
+                                    {% if pengiriman.data and pengiriman.data.status_pengiriman == status %}
+                                        selected
+                                    {% endif %}
+                                >
+                                    {{ status }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <button type="submit" class="small-btn">
+                        Simpan Pengiriman
+                    </button>
+                </form>
+
+                {% elif pengiriman.data and pengiriman.data.status_pengiriman == 'Sampai' %}
+                    <div class="closed-info">
+                        Dokumen sudah sampai. Data pengiriman dikunci.
+                    </div>
+                {% else %}
+                    <div class="closed-info">
+                        Pengiriman dapat diatur setelah pengajuan berstatus
+                        Diproses dan pembayaran berstatus Lunas.
+                    </div>
+                {% endif %}
+            </div>
+
+        {% endif %}
+    </div>
+</div>
+
+{% else %}
+
+<div class="panel">
+    <div class="empty-data">
+        Belum ada pengajuan layanan yang masuk.
+    </div>
+</div>
+
+{% endfor %}
+
+{% endblock %}

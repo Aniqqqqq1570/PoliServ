@@ -1,0 +1,500 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Dashboard Masyarakat - PoliServ{% endblock %}
+
+{% block extra_css %}
+<style>
+    .dashboard-header {
+        margin-bottom: 26px;
+    }
+
+    .dashboard-header .eyebrow {
+        color: #B7F23B;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.3px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 26px;
+        margin: 12px 0 8px;
+    }
+
+    .dashboard-header p {
+        color: #94A3B8;
+        font-size: 13px;
+    }
+
+    .verification-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        padding: 15px 18px;
+        background: #101820;
+        border: 1px solid #293640;
+        border-left: 3px solid #B7F23B;
+        border-radius: 4px;
+        margin-bottom: 22px;
+    }
+
+    .verification-info strong {
+        font-size: 13px;
+    }
+
+    .verification-info p {
+        color: #94A3B8;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    .verification-status {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 6px 10px;
+        background: #25333C;
+        border-radius: 3px;
+        white-space: nowrap;
+    }
+
+    .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 28px;
+    }
+
+    .summary-card {
+        background: #101820;
+        border: 1px solid #293640;
+        padding: 19px;
+        border-radius: 5px;
+    }
+
+    .summary-label {
+        color: #94A3B8;
+        font-size: 12px;
+    }
+
+    .summary-number {
+        font-size: 28px;
+        font-weight: 700;
+        margin-top: 10px;
+    }
+
+    .summary-note {
+        color: #94A3B8;
+        font-size: 11px;
+        margin-top: 5px;
+    }
+
+    .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 17px;
+    }
+
+    .section-heading a {
+        color: #B7F23B;
+        font-size: 12px;
+        text-decoration: none;
+    }
+
+    .service-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        margin-bottom: 28px;
+    }
+
+    .service-card {
+        background: #101820;
+        border: 1px solid #293640;
+        padding: 21px;
+        border-radius: 5px;
+    }
+
+    .service-card h3 {
+        font-size: 15px;
+        margin-bottom: 9px;
+    }
+
+    .service-card p {
+        color: #94A3B8;
+        font-size: 12px;
+        line-height: 1.8;
+        margin-bottom: 17px;
+    }
+
+    .service-card a {
+        display: inline-block;
+        color: #B7F23B;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .dashboard-panel {
+        background: #101820;
+        border: 1px solid #293640;
+        border-radius: 5px;
+        padding: 21px;
+        margin-bottom: 22px;
+    }
+
+    .dashboard-table {
+        overflow-x: auto;
+    }
+
+    .dashboard-table table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+    }
+
+    .dashboard-table th,
+    .dashboard-table td {
+        padding: 14px 12px;
+        text-align: left;
+        border-bottom: 1px solid #293640;
+        white-space: nowrap;
+    }
+
+    .dashboard-table th {
+        color: #94A3B8;
+        font-weight: 600;
+        background: #16242D;
+    }
+
+    .dashboard-table td {
+        color: #D5DEE5;
+    }
+
+    .dashboard-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .status {
+        display: inline-block;
+        padding: 5px 9px;
+        border-radius: 3px;
+        font-size: 11px;
+        font-weight: 600;
+        background: #25333C;
+        color: #CBD5E1;
+    }
+
+    .status-selesai,
+    .status-lunas,
+    .status-terverifikasi {
+        background: #19382F;
+        color: #6EE7B7;
+    }
+
+    .status-ditolak,
+    .status-expired {
+        background: #3B2025;
+        color: #FCA5A5;
+    }
+
+    .status-diproses,
+    .status-pending,
+    .status-draf {
+        background: #39351F;
+        color: #FDE68A;
+    }
+
+    .empty-data {
+        text-align: center;
+        padding: 30px 15px;
+        color: #94A3B8;
+        font-size: 12px;
+    }
+
+    .quick-link {
+        color: #B7F23B;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    @media (max-width: 950px) {
+        .summary-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 650px) {
+        .summary-grid,
+        .service-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .verification-info {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .dashboard-panel {
+            padding: 15px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="dashboard-header">
+
+    <span class="eyebrow">AREA MASYARAKAT</span>
+
+    <h1>
+        Selamat datang, {{ current_user.nama_lengkap }}
+    </h1>
+
+    <p>
+        Kelola data kendaraan dan pantau pengajuan layanan Anda melalui PoliServ.
+    </p>
+
+</div>
+
+
+<!-- STATUS VERIFIKASI -->
+
+<div class="verification-info">
+
+    <div>
+        <strong>Status Verifikasi Akun</strong>
+
+        <p>
+            {% if current_user.status_verifikasi == 'Terverifikasi' %}
+                Akun Anda sudah diverifikasi dan dapat digunakan untuk mengajukan layanan.
+            {% elif current_user.status_verifikasi == 'Ditolak' %}
+                Verifikasi akun ditolak. Silakan periksa kembali dokumen yang dikirim.
+            {% else %}
+                Akun Anda masih menunggu proses verifikasi oleh petugas.
+            {% endif %}
+        </p>
+    </div>
+
+    <span class="verification-status">
+        {{ current_user.status_verifikasi }}
+    </span>
+
+</div>
+
+
+<!-- RINGKASAN DATA -->
+
+<div class="summary-grid">
+
+    <div class="summary-card">
+        <div class="summary-label">Data SIM</div>
+        <div class="summary-number">{{ total_sim }}</div>
+        <div class="summary-note">SIM terdaftar</div>
+    </div>
+
+    <div class="summary-card">
+        <div class="summary-label">Data Kendaraan</div>
+        <div class="summary-number">{{ total_kendaraan }}</div>
+        <div class="summary-note">Kendaraan terdaftar</div>
+    </div>
+
+    <div class="summary-card">
+        <div class="summary-label">Total Pengajuan</div>
+        <div class="summary-number">{{ total_pengajuan }}</div>
+        <div class="summary-note">Seluruh layanan</div>
+    </div>
+
+    <div class="summary-card">
+        <div class="summary-label">Pembayaran Pending</div>
+        <div class="summary-number">{{ pembayaran_pending }}</div>
+        <div class="summary-note">Menunggu pembayaran</div>
+    </div>
+
+</div>
+
+
+<!-- LAYANAN -->
+
+<div class="section-heading">
+    <h2>Layanan PoliServ</h2>
+</div>
+
+<div class="service-grid">
+
+    <div class="service-card">
+
+        <h3>Perpanjangan SIM</h3>
+
+        <p>
+            Kelola data SIM dan ajukan layanan perpanjangan
+            sesuai dengan masa berlaku SIM Anda.
+        </p>
+
+        <a href="{{ url_for('masyarakat.sim') }}">
+            Kelola Data SIM →
+        </a>
+
+    </div>
+
+
+    <div class="service-card">
+
+        <h3>Pengesahan STNK</h3>
+
+        <p>
+            Simpan data kendaraan dan ajukan layanan
+            pengesahan STNK melalui sistem PoliServ.
+        </p>
+
+        <a href="{{ url_for('masyarakat.kendaraan') }}">
+            Kelola Kendaraan →
+        </a>
+
+    </div>
+
+
+    <div class="service-card">
+
+        <h3>Buat Pengajuan</h3>
+
+        <p>
+            Pilih layanan yang dibutuhkan dan buat
+            pengajuan baru melalui akun Anda.
+        </p>
+
+        <a href="{{ url_for('masyarakat.pengajuan') }}">
+            Buat Pengajuan →
+        </a>
+
+    </div>
+
+
+    <div class="service-card">
+
+        <h3>Riwayat Layanan</h3>
+
+        <p>
+            Lihat riwayat layanan, kode pembayaran,
+            status pengajuan, dan proses pengiriman.
+        </p>
+
+        <a href="{{ url_for('masyarakat.riwayat') }}">
+            Lihat Riwayat →
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- PENGAJUAN TERAKHIR -->
+
+<div class="dashboard-panel">
+
+    <div class="section-heading">
+
+        <h2>Pengajuan Terakhir</h2>
+
+        <a href="{{ url_for('masyarakat.riwayat') }}">
+            Lihat semua →
+        </a>
+
+    </div>
+
+    <div class="dashboard-table">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID Pengajuan</th>
+                    <th>Jenis Layanan</th>
+                    <th>Tanggal</th>
+                    <th>Status Pengajuan</th>
+                    <th>Pembayaran</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for pengajuan in pengajuan_terbaru %}
+
+                <tr>
+
+                    <td>#{{ pengajuan.id_pengajuan }}</td>
+
+                    <td>{{ pengajuan.jenis_layanan }}</td>
+
+                    <td>
+                        {{ pengajuan.tanggal_pengajuan.strftime('%d-%m-%Y') if pengajuan.tanggal_pengajuan else '-' }}
+                    </td>
+
+                    <td>
+                        <span class="status
+                            {% if pengajuan.status_pengajuan == 'Selesai' %}status-selesai
+                            {% elif pengajuan.status_pengajuan == 'Ditolak' %}status-ditolak
+                            {% elif pengajuan.status_pengajuan == 'Diproses' %}status-diproses
+                            {% else %}status-draf
+                            {% endif %}">
+                            {{ pengajuan.status_pengajuan }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {% if pengajuan.pembayaran %}
+
+                            {% set pembayaran = pengajuan.pembayaran[0] %}
+
+                            <span class="status
+                                {% if pembayaran.status_pembayaran == 'Lunas' %}status-lunas
+                                {% elif pembayaran.status_pembayaran == 'Expired' %}status-expired
+                                {% else %}status-pending
+                                {% endif %}">
+                                {{ pembayaran.status_pembayaran }}
+                            </span>
+
+                        {% else %}
+
+                            -
+
+                        {% endif %}
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="5">
+                        <div class="empty-data">
+                            Belum ada pengajuan layanan.
+                            <br><br>
+
+                            <a class="quick-link" href="{{ url_for('masyarakat.pengajuan') }}">
+                                Buat Pengajuan Sekarang
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

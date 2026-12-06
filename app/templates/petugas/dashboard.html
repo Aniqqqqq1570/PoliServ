@@ -1,0 +1,240 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Dashboard Petugas - PoliServ{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-heading {
+        margin-bottom: 28px;
+    }
+
+    .page-heading .eyebrow {
+        color: #B7F23B;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.3px;
+    }
+
+    .page-heading h1 {
+        font-size: 26px;
+        margin: 12px 0 8px;
+    }
+
+    .page-heading p {
+        color: #94A3B8;
+        font-size: 13px;
+    }
+
+    .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .summary-card {
+        background: #101820;
+        border: 1px solid #293640;
+        border-radius: 5px;
+        padding: 21px;
+    }
+
+    .summary-card span {
+        color: #94A3B8;
+        font-size: 12px;
+    }
+
+    .summary-card strong {
+        display: block;
+        font-size: 27px;
+        margin-top: 12px;
+    }
+
+    .section-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 16px;
+    }
+
+    .section-heading h2 {
+        font-size: 17px;
+    }
+
+    .section-heading a {
+        color: #B7F23B;
+        font-size: 12px;
+    }
+
+    .panel {
+        background: #101820;
+        border: 1px solid #293640;
+        border-radius: 5px;
+        padding: 23px;
+        margin-bottom: 25px;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 14px 13px;
+        text-align: left;
+        border-bottom: 1px solid #293640;
+        white-space: nowrap;
+    }
+
+    .data-table th {
+        background: #16242D;
+        color: #94A3B8;
+        font-weight: 600;
+    }
+
+    .data-table td {
+        color: #D5DEE5;
+    }
+
+    .data-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .status {
+        color: #FDE68A;
+        background: #39351F;
+        padding: 5px 9px;
+        border-radius: 3px;
+        font-size: 11px;
+    }
+
+    .empty-data {
+        text-align: center;
+        color: #8998A5;
+        padding: 30px;
+        font-size: 12px;
+    }
+
+    @media (max-width: 850px) {
+        .summary-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 500px) {
+        .summary-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <span class="eyebrow">AREA PETUGAS</span>
+
+    <h1>Dashboard Petugas</h1>
+
+    <p>
+        Selamat datang, {{ current_user.nama_lengkap }}.
+        Kelola verifikasi dan proses layanan masyarakat.
+    </p>
+</div>
+
+<div class="summary-grid">
+
+    <div class="summary-card">
+        <span>Total Pengajuan</span>
+        <strong>{{ total_pengajuan }}</strong>
+    </div>
+
+    <div class="summary-card">
+        <span>Menunggu Verifikasi</span>
+        <strong>{{ total_verifikasi }}</strong>
+    </div>
+
+    <div class="summary-card">
+        <span>Pembayaran Pending</span>
+        <strong>{{ pembayaran_pending }}</strong>
+    </div>
+
+    <div class="summary-card">
+        <span>Total Pengiriman</span>
+        <strong>{{ total_pengiriman }}</strong>
+    </div>
+
+</div>
+
+<div class="section-heading">
+    <h2>Pengajuan Terbaru</h2>
+
+    <a href="{{ url_for('petugas.verifikasi') }}">
+        Kelola Verifikasi →
+    </a>
+</div>
+
+<section class="panel">
+
+    <div class="table-wrapper">
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nama Pemohon</th>
+                    <th>Jenis Layanan</th>
+                    <th>Tanggal</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for pengajuan in data_pengajuan %}
+                <tr>
+                    <td>#{{ pengajuan.id_pengajuan }}</td>
+
+                    <td>
+                        {{ pengajuan.pemohon.nama_lengkap if pengajuan.pemohon else '-' }}
+                    </td>
+
+                    <td>{{ pengajuan.jenis_layanan }}</td>
+
+                    <td>
+                        {{ pengajuan.tanggal_pengajuan.strftime('%d-%m-%Y') if pengajuan.tanggal_pengajuan else '-' }}
+                    </td>
+
+                    <td>
+                        <span class="status">
+                            {{ pengajuan.status_pengajuan }}
+                        </span>
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="5">
+                        <div class="empty-data">
+                            Belum ada pengajuan layanan.
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

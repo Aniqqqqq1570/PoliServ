@@ -1,0 +1,320 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Data SIM - PoliServ{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-heading {
+        margin-bottom: 28px;
+    }
+
+    .page-heading h1 {
+        font-size: 25px;
+        margin-bottom: 8px;
+        color: #F1F5F9;
+    }
+
+    .page-heading p {
+        color: #94A3B8;
+        font-size: 13px;
+    }
+
+    .sim-layout {
+        display: grid;
+        grid-template-columns: 330px minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+    }
+
+    .sim-form,
+    .sim-list {
+        background: #101820;
+        border: 1px solid #293640;
+        border-radius: 5px;
+        padding: 24px;
+        min-width: 0;
+    }
+
+    .sim-form h2,
+    .sim-list h2 {
+        font-size: 16px;
+        margin-bottom: 8px;
+        color: #F1F5F9;
+    }
+
+    .section-description {
+        color: #8998A5;
+        font-size: 12px;
+        margin-bottom: 24px;
+        line-height: 1.7;
+    }
+
+    .sim-form .btn {
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    .sim-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+    }
+
+    .sim-table th,
+    .sim-table td {
+        padding: 14px 12px;
+        text-align: left;
+        border-bottom: 1px solid #293640;
+        white-space: nowrap;
+    }
+
+    .sim-table th {
+        color: #94A3B8;
+        font-weight: 600;
+        background: #16242D;
+    }
+
+    .sim-table td {
+        color: #D5DEE5;
+    }
+
+    .sim-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .sim-number {
+        color: #B7F23B !important;
+        font-weight: 600;
+    }
+
+    .sim-type {
+        display: inline-block;
+        padding: 5px 9px;
+        background: #1C302D;
+        color: #22B8A7;
+        border: 1px solid #28544D;
+        border-radius: 3px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .delete-btn {
+        background: transparent;
+        color: #F87171;
+        border: 1px solid #713B40;
+        padding: 7px 11px;
+        border-radius: 4px;
+        font-size: 11px;
+        cursor: pointer;
+    }
+
+    .delete-btn:hover {
+        background: #3B2025;
+    }
+
+    .table-empty {
+        text-align: center;
+        padding: 35px 15px;
+        color: #8998A5;
+        font-size: 12px;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    .form-note {
+        color: #8998A5;
+        font-size: 11px;
+        line-height: 1.6;
+        margin-top: 6px;
+    }
+
+    @media (max-width: 900px) {
+        .sim-layout {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .sim-form,
+        .sim-list {
+            padding: 18px;
+        }
+
+        .page-heading h1 {
+            font-size: 22px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Data SIM</h1>
+    <p>Kelola informasi Surat Izin Mengemudi yang terdaftar pada akun Anda.</p>
+</div>
+
+<div class="sim-layout">
+
+    <section class="sim-form">
+
+        <h2>Tambah Data SIM</h2>
+
+        <p class="section-description">
+            Masukkan informasi sesuai dengan SIM yang Anda miliki.
+        </p>
+
+        <form method="POST" action="{{ url_for('masyarakat.tambah_sim') }}">
+
+            <div class="form-group">
+                <label for="nomor_sim">Nomor SIM</label>
+                <input
+                    type="text"
+                    name="nomor_sim"
+                    id="nomor_sim"
+                    class="form-control"
+                    placeholder="Masukkan nomor SIM"
+                    maxlength="30"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="jenis_sim">Jenis SIM</label>
+                <select
+                    name="jenis_sim"
+                    id="jenis_sim"
+                    class="form-control"
+                    required
+                >
+                    <option value="">Pilih jenis SIM</option>
+                    <option value="A">SIM A</option>
+                    <option value="C">SIM C</option>
+                    <option value="BI">SIM B I</option>
+                    <option value="BII">SIM B II</option>
+                    <option value="D">SIM D</option>
+                    <option value="DI">SIM D I</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="golongan_sim">Golongan SIM</label>
+                <input
+                    type="text"
+                    name="golongan_sim"
+                    id="golongan_sim"
+                    class="form-control"
+                    placeholder="Contoh: Perseorangan"
+                    maxlength="50"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="tanggal_terbit">Tanggal Terbit</label>
+                <input
+                    type="date"
+                    name="tanggal_terbit"
+                    id="tanggal_terbit"
+                    class="form-control"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="masa_berlaku">Masa Berlaku</label>
+                <input
+                    type="date"
+                    name="masa_berlaku"
+                    id="masa_berlaku"
+                    class="form-control"
+                    required
+                >
+            </div>
+
+            <p class="form-note">
+                Pastikan nomor dan tanggal sesuai dengan dokumen SIM asli.
+            </p>
+
+            <button type="submit" class="btn btn-primary">
+                Simpan Data SIM
+            </button>
+
+        </form>
+
+    </section>
+
+    <section class="sim-list">
+
+        <h2>Daftar SIM Saya</h2>
+
+        <p class="section-description">
+            Berikut data SIM yang telah Anda tambahkan ke PoliServ.
+        </p>
+
+        <div class="table-wrapper">
+
+            <table class="sim-table">
+                <thead>
+                    <tr>
+                        <th>Nomor SIM</th>
+                        <th>Jenis</th>
+                        <th>Golongan</th>
+                        <th>Tanggal Terbit</th>
+                        <th>Masa Berlaku</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for sim in data_sim %}
+                    <tr>
+                        <td class="sim-number">{{ sim.nomor_sim }}</td>
+
+                        <td>
+                            <span class="sim-type">SIM {{ sim.jenis_sim }}</span>
+                        </td>
+
+                        <td>{{ sim.golongan_sim or '-' }}</td>
+
+                        <td>
+                            {{ sim.tanggal_terbit.strftime('%d-%m-%Y') if sim.tanggal_terbit else '-' }}
+                        </td>
+
+                        <td>
+                            {{ sim.masa_berlaku.strftime('%d-%m-%Y') if sim.masa_berlaku else '-' }}
+                        </td>
+
+                        <td>
+                            <form
+                                method="POST"
+                                action="{{ url_for('masyarakat.hapus_sim', id_sim=sim.id_sim) }}"
+                                onsubmit="return confirm('Yakin ingin menghapus data SIM ini?');"
+                            >
+                                <button type="submit" class="delete-btn">
+                                    Hapus
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6">
+                            <div class="table-empty">
+                                Belum ada data SIM yang ditambahkan.
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
