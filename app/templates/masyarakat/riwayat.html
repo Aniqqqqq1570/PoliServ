@@ -9,6 +9,20 @@
         margin-bottom: 25px;
     }
 
+    .page-heading h1 {
+        font-size: 25px;
+        font-weight: 800;
+        letter-spacing: -0.7px;
+        color: #172B4D;
+        margin-bottom: 8px;
+    }
+
+    .page-heading p {
+        color: #64748B;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
     .history-summary {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -17,97 +31,109 @@
     }
 
     .summary-item {
-        background: #101820;
-        border: 1px solid #293640;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
         padding: 20px;
-        border-radius: 5px;
+        border-radius: 9px;
     }
 
     .summary-item span {
         display: block;
-        color: #94A3B8;
+        color: #64748B;
         font-size: 12px;
     }
 
     .summary-item strong {
         display: block;
         font-size: 25px;
+        font-weight: 800;
+        color: #172B4D;
         margin-top: 9px;
     }
 
     .history-panel {
-        background: #101820;
-        border: 1px solid #293640;
-        border-radius: 5px;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 9px;
         padding: 22px;
         margin-bottom: 22px;
     }
 
     .history-panel h2 {
-        font-size: 17px;
+        font-size: 16px;
+        font-weight: 700;
+        color: #172B4D;
         margin-bottom: 7px;
     }
 
     .section-description {
-        color: #8998A5;
+        color: #64748B;
         font-size: 12px;
+        line-height: 1.7;
         margin-bottom: 20px;
     }
 
     .table-wrapper {
         overflow-x: auto;
+        width: 100%;
     }
 
     .history-table {
         width: 100%;
         border-collapse: collapse;
         font-size: 12px;
+        min-width: 550px;
     }
 
     .history-table th,
     .history-table td {
         padding: 14px 12px;
         text-align: left;
-        border-bottom: 1px solid #293640;
+        border-bottom: 1px solid #E2E8F0;
         white-space: nowrap;
     }
 
     .history-table th {
-        background: #16242D;
-        color: #94A3B8;
-        font-weight: 600;
+        background: #F8FAFC;
+        color: #64748B;
+        font-size: 11px;
+        font-weight: 700;
     }
 
     .history-table td {
-        color: #D5DEE5;
+        color: #334155;
     }
 
     .history-table tr:last-child td {
         border-bottom: none;
     }
 
+    .history-table tbody tr:hover {
+        background: #F8FAFC;
+    }
+
     .status {
         display: inline-block;
         padding: 5px 9px;
-        border-radius: 3px;
+        border-radius: 5px;
         font-size: 11px;
         font-weight: 600;
-        background: #25333C;
-        color: #CBD5E1;
+        background: #F1F5F9;
+        color: #475569;
     }
 
     .status-selesai,
     .status-lunas,
     .status-sampai {
-        background: #19382F;
-        color: #6EE7B7;
+        background: #DCFCE7;
+        color: #15803D;
     }
 
     .status-ditolak,
     .status-gagal,
     .status-expired {
-        background: #3B2025;
-        color: #FCA5A5;
+        background: #FEE2E2;
+        color: #DC2626;
     }
 
     .status-diproses,
@@ -115,8 +141,8 @@
     .status-draf,
     .status-dikirim,
     .status-perjalanan {
-        background: #39351F;
-        color: #FDE68A;
+        background: #FEF3C7;
+        color: #B45309;
     }
 
     .empty-data {
@@ -126,63 +152,35 @@
 
     .empty-data h3 {
         font-size: 15px;
+        font-weight: 700;
+        color: #172B4D;
         margin-bottom: 8px;
     }
 
     .empty-data p {
-        color: #8998A5;
+        color: #64748B;
         font-size: 12px;
         margin-bottom: 15px;
     }
 
     .empty-data a {
-        color: #B7F23B;
+        color: #2563EB;
         font-size: 12px;
         font-weight: 700;
         text-decoration: none;
     }
 
+    .empty-data a:hover {
+        text-decoration: underline;
+    }
+
     .payment-code {
         font-weight: 700;
-        color: #B7F23B;
-    }
-
-    .detail-text {
-        color: #94A3B8;
-        font-size: 11px;
-        margin-top: 4px;
-    }
-
-    .tracking-list {
-        display: flex;
-        flex-direction: column;
-        gap: 0;
-    }
-
-    .tracking-item {
-        display: grid;
-        grid-template-columns: 110px 1fr;
-        gap: 15px;
-        padding: 13px 0;
-        border-bottom: 1px solid #293640;
-    }
-
-    .tracking-item:last-child {
-        border-bottom: none;
-    }
-
-    .tracking-label {
-        color: #94A3B8;
-        font-size: 12px;
-    }
-
-    .tracking-value {
-        font-size: 12px;
-        font-weight: 600;
+        color: #2563EB;
     }
 
     .total-payment {
-        color: #B7F23B;
+        color: #172B4D !important;
         font-weight: 700;
     }
 
@@ -195,9 +193,8 @@
             padding: 16px;
         }
 
-        .tracking-item {
-            grid-template-columns: 1fr;
-            gap: 5px;
+        .page-heading h1 {
+            font-size: 22px;
         }
     }
 </style>
@@ -433,9 +430,13 @@
 
             <tbody>
 
+                {% set jumlah_pengiriman = namespace(total=0) %}
+
                 {% for pengajuan in data_pengajuan %}
 
                     {% for pengiriman in pengajuan.pengiriman %}
+
+                    {% set jumlah_pengiriman.total = jumlah_pengiriman.total + 1 %}
 
                     <tr>
 
@@ -472,14 +473,6 @@
 
                     {% endfor %}
 
-                {% endfor %}
-
-                {% set jumlah_pengiriman = namespace(total=0) %}
-
-                {% for pengajuan in data_pengajuan %}
-                    {% for pengiriman in pengajuan.pengiriman %}
-                        {% set jumlah_pengiriman.total = jumlah_pengiriman.total + 1 %}
-                    {% endfor %}
                 {% endfor %}
 
                 {% if jumlah_pengiriman.total == 0 %}

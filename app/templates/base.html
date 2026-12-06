@@ -13,15 +13,17 @@
 
     <style>
         :root {
-            --background: #0B131B;
-            --surface: #101820;
-            --surface-light: #16242D;
-            --text-primary: #F1F5F7;
-            --text-muted: #91A0AA;
-            --accent: #B7F23B;
-            --teal: #22B8A7;
-            --border: #263640;
-            --danger: #D65B5B;
+            --background: #F8FAFC;
+            --surface: #FFFFFF;
+            --surface-light: #F1F5F9;
+            --text-primary: #172B4D;
+            --text-muted: #64748B;
+            --accent: #2563EB;
+            --accent-hover: #1D4ED8;
+            --border: #E2E8F0;
+            --danger: #DC2626;
+            --success: #15803D;
+            --warning: #B45309;
         }
 
         * {
@@ -71,22 +73,23 @@
         }
 
         .brand-mark {
-            width: 34px;
-            height: 34px;
+            width: 36px;
+            height: 36px;
             display: flex;
             align-items: center;
             justify-content: center;
             background: var(--accent);
-            color: var(--background);
+            color: white;
             font-weight: 800;
             font-size: 18px;
-            border-radius: 4px;
+            border-radius: 9px;
         }
 
         .brand-name {
             font-size: 19px;
             font-weight: 800;
-            letter-spacing: -0.5px;
+            letter-spacing: -0.6px;
+            color: var(--text-primary);
         }
 
         .brand-name span {
@@ -105,7 +108,7 @@
             color: var(--text-muted);
             font-size: 13px;
             font-weight: 600;
-            transition: color 0.2s;
+            transition: 0.2s;
         }
 
         .nav-menu a:hover,
@@ -132,9 +135,9 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 10px 15px;
+            padding: 10px 16px;
             border: 1px solid var(--border);
-            border-radius: 4px;
+            border-radius: 7px;
             font-family: inherit;
             font-size: 12px;
             font-weight: 700;
@@ -145,21 +148,23 @@
 
         .btn-primary {
             background: var(--accent);
-            color: var(--background);
+            color: #FFFFFF;
             border-color: var(--accent);
         }
 
         .btn-primary:hover {
-            background: #a6df2e;
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
         }
 
         .btn-secondary {
-            background: var(--surface-light);
+            background: #FFFFFF;
             color: var(--text-primary);
         }
 
         .btn-secondary:hover {
-            border-color: var(--teal);
+            background: var(--surface-light);
+            border-color: #CBD5E1;
         }
 
         .container {
@@ -173,7 +178,7 @@
         .card {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 5px;
+            border-radius: 10px;
             padding: 24px;
         }
 
@@ -214,20 +219,22 @@
             width: 100%;
             padding: 11px 12px;
             border: 1px solid var(--border);
-            border-radius: 4px;
-            background: var(--background);
+            border-radius: 7px;
+            background: #FFFFFF;
             color: var(--text-primary);
             font-family: inherit;
             font-size: 13px;
             outline: none;
+            transition: 0.2s;
         }
 
         .form-control:focus {
-            border-color: var(--teal);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
         }
 
         .form-control::placeholder {
-            color: #63727C;
+            color: #94A3B8;
         }
 
         select.form-control {
@@ -252,13 +259,14 @@
         }
 
         th {
-            padding: 13px 14px;
+            padding: 14px;
             text-align: left;
-            background: var(--surface-light);
+            background: #F8FAFC;
             color: var(--text-muted);
             font-size: 11px;
             font-weight: 700;
             white-space: nowrap;
+            border-bottom: 1px solid var(--border);
         }
 
         td {
@@ -269,43 +277,46 @@
         }
 
         tbody tr:hover {
-            background: rgba(255, 255, 255, 0.015);
+            background: #F8FAFC;
         }
 
         .alert {
             padding: 13px 16px;
             margin-bottom: 20px;
             border: 1px solid var(--border);
-            border-radius: 4px;
+            border-radius: 7px;
             font-size: 13px;
+            background: #FFFFFF;
         }
 
         .alert-success {
-            background: rgba(34, 184, 167, 0.08);
-            border-color: var(--teal);
-            color: #70D6C9;
+            background: #F0FDF4;
+            border-color: #BBF7D0;
+            color: var(--success);
         }
 
         .alert-danger,
         .alert-error {
-            background: rgba(214, 91, 91, 0.08);
-            border-color: var(--danger);
-            color: #F08B8B;
+            background: #FEF2F2;
+            border-color: #FECACA;
+            color: var(--danger);
         }
 
         .alert-warning {
-            background: rgba(183, 242, 59, 0.07);
-            border-color: var(--accent);
-            color: var(--accent);
+            background: #FFFBEB;
+            border-color: #FDE68A;
+            color: var(--warning);
         }
 
         .badge {
             display: inline-block;
             padding: 5px 9px;
             border: 1px solid var(--border);
-            border-radius: 4px;
+            border-radius: 5px;
             font-size: 11px;
             font-weight: 600;
+            background: var(--surface-light);
+            color: var(--text-primary);
         }
 
         .footer {
@@ -319,11 +330,11 @@
 
         .mobile-menu-button {
             display: none;
-            background: none;
+            background: #FFFFFF;
             border: 1px solid var(--border);
             color: var(--text-primary);
             padding: 8px 11px;
-            border-radius: 4px;
+            border-radius: 7px;
             font-family: inherit;
             cursor: pointer;
         }
@@ -563,7 +574,6 @@
         </div>
     </nav>
 
-
     <main class="container">
 
         {% with messages = get_flashed_messages(with_categories=true) %}
@@ -580,11 +590,9 @@
 
     </main>
 
-
     <footer class="footer">
         <p>PoliServ &copy; 2026 — Sistem Pelayanan SIM dan Kendaraan</p>
     </footer>
-
 
     {% block extra_js %}{% endblock %}
 

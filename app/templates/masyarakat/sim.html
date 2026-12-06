@@ -11,13 +11,16 @@
 
     .page-heading h1 {
         font-size: 25px;
+        font-weight: 800;
+        letter-spacing: -0.7px;
         margin-bottom: 8px;
-        color: #F1F5F9;
+        color: #172B4D;
     }
 
     .page-heading p {
-        color: #94A3B8;
+        color: #64748B;
         font-size: 13px;
+        line-height: 1.7;
     }
 
     .sim-layout {
@@ -29,9 +32,9 @@
 
     .sim-form,
     .sim-list {
-        background: #101820;
-        border: 1px solid #293640;
-        border-radius: 5px;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 9px;
         padding: 24px;
         min-width: 0;
     }
@@ -39,12 +42,13 @@
     .sim-form h2,
     .sim-list h2 {
         font-size: 16px;
+        font-weight: 700;
         margin-bottom: 8px;
-        color: #F1F5F9;
+        color: #172B4D;
     }
 
     .section-description {
-        color: #8998A5;
+        color: #64748B;
         font-size: 12px;
         margin-bottom: 24px;
         line-height: 1.7;
@@ -59,24 +63,26 @@
         width: 100%;
         border-collapse: collapse;
         font-size: 12px;
+        min-width: 650px;
     }
 
     .sim-table th,
     .sim-table td {
         padding: 14px 12px;
         text-align: left;
-        border-bottom: 1px solid #293640;
+        border-bottom: 1px solid #E2E8F0;
         white-space: nowrap;
     }
 
     .sim-table th {
-        color: #94A3B8;
-        font-weight: 600;
-        background: #16242D;
+        color: #64748B;
+        font-weight: 700;
+        background: #F8FAFC;
+        font-size: 11px;
     }
 
     .sim-table td {
-        color: #D5DEE5;
+        color: #334155;
     }
 
     .sim-table tr:last-child td {
@@ -84,50 +90,55 @@
     }
 
     .sim-number {
-        color: #B7F23B !important;
-        font-weight: 600;
+        color: #2563EB !important;
+        font-weight: 700;
     }
 
     .sim-type {
         display: inline-block;
         padding: 5px 9px;
-        background: #1C302D;
-        color: #22B8A7;
-        border: 1px solid #28544D;
-        border-radius: 3px;
+        background: #EFF6FF;
+        color: #2563EB;
+        border: 1px solid #DBEAFE;
+        border-radius: 5px;
         font-size: 11px;
         font-weight: 600;
     }
 
     .delete-btn {
-        background: transparent;
-        color: #F87171;
-        border: 1px solid #713B40;
+        background: #FFFFFF;
+        color: #DC2626;
+        border: 1px solid #FECACA;
         padding: 7px 11px;
-        border-radius: 4px;
+        border-radius: 6px;
+        font-family: inherit;
         font-size: 11px;
+        font-weight: 600;
         cursor: pointer;
+        transition: 0.2s;
     }
 
     .delete-btn:hover {
-        background: #3B2025;
+        background: #FEF2F2;
+        border-color: #FCA5A5;
     }
 
     .table-empty {
         text-align: center;
         padding: 35px 15px;
-        color: #8998A5;
+        color: #64748B;
         font-size: 12px;
     }
 
     .table-wrapper {
         overflow-x: auto;
+        width: 100%;
     }
 
     .form-note {
-        color: #8998A5;
+        color: #94A3B8;
         font-size: 11px;
-        line-height: 1.6;
+        line-height: 1.7;
         margin-top: 6px;
     }
 
@@ -149,6 +160,7 @@
     }
 </style>
 {% endblock %}
+
 
 {% block content %}
 

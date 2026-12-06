@@ -15,7 +15,7 @@
 
     .hero-label {
         display: inline-block;
-        color: #B7F23B;
+        color: #2563EB;
         font-size: 12px;
         font-weight: 700;
         letter-spacing: 1.5px;
@@ -24,6 +24,7 @@
     }
 
     .hero h1 {
+        color: #172B4D;
         font-size: clamp(36px, 5vw, 57px);
         line-height: 1.15;
         letter-spacing: -2px;
@@ -32,11 +33,11 @@
     }
 
     .hero h1 span {
-        color: #B7F23B;
+        color: #2563EB;
     }
 
     .hero-description {
-        color: #94A3B8;
+        color: #64748B;
         font-size: 15px;
         line-height: 1.9;
         max-width: 530px;
@@ -53,15 +54,15 @@
     .hero-note {
         margin-top: 35px;
         padding-top: 20px;
-        border-top: 1px solid #293944;
-        color: #64748B;
+        border-top: 1px solid #E2E8F0;
+        color: #94A3B8;
         font-size: 12px;
     }
 
     .hero-panel {
-        background: #101D26;
-        border: 1px solid #293944;
-        border-radius: 14px;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 10px;
         padding: 30px;
     }
 
@@ -70,17 +71,18 @@
         justify-content: space-between;
         align-items: center;
         padding-bottom: 20px;
-        border-bottom: 1px solid #293944;
-        margin-bottom: 24px;
+        border-bottom: 1px solid #E2E8F0;
+        margin-bottom: 10px;
     }
 
     .panel-top small {
-        color: #94A3B8;
+        color: #64748B;
         font-size: 11px;
     }
 
     .panel-top strong {
-        font-size: 14px;
+        color: #172B4D;
+        font-size: 15px;
     }
 
     .service-item {
@@ -88,30 +90,35 @@
         align-items: flex-start;
         gap: 16px;
         padding: 20px 0;
-        border-bottom: 1px solid rgba(255,255,255,0.07);
+        border-bottom: 1px solid #F1F5F9;
+    }
+
+    .service-item:last-child {
+        border-bottom: none;
     }
 
     .service-number {
-        color: #B7F23B;
+        color: #2563EB;
         font-size: 13px;
         font-weight: 800;
         min-width: 25px;
     }
 
     .service-item h3 {
+        color: #172B4D;
         font-size: 15px;
         margin-bottom: 7px;
     }
 
     .service-item p {
-        color: #94A3B8;
+        color: #64748B;
         font-size: 12px;
         line-height: 1.7;
     }
 
     .section {
         padding: 65px 0;
-        border-top: 1px solid rgba(255,255,255,0.07);
+        border-top: 1px solid #E2E8F0;
     }
 
     .section-heading {
@@ -120,7 +127,7 @@
     }
 
     .section-heading small {
-        color: #B7F23B;
+        color: #2563EB;
         font-size: 11px;
         font-weight: 800;
         letter-spacing: 1.5px;
@@ -128,13 +135,14 @@
     }
 
     .section-heading h2 {
+        color: #172B4D;
         font-size: 30px;
         margin: 12px 0;
         letter-spacing: -1px;
     }
 
     .section-heading p {
-        color: #94A3B8;
+        color: #64748B;
         font-size: 14px;
         line-height: 1.8;
     }
@@ -147,39 +155,47 @@
 
     .service-card {
         padding: 30px;
-        background: #101D26;
-        border: 1px solid #293944;
-        border-radius: 12px;
-        transition: border-color 0.2s;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 9px;
+        transition: border-color 0.2s, transform 0.2s;
     }
 
     .service-card:hover {
-        border-color: #B7F23B;
+        border-color: #93C5FD;
+        transform: translateY(-2px);
     }
 
     .service-card .service-tag {
-        color: #B7F23B;
+        color: #2563EB;
         font-size: 11px;
         font-weight: 800;
         letter-spacing: 1px;
     }
 
     .service-card h3 {
+        color: #172B4D;
         font-size: 21px;
         margin: 15px 0 12px;
     }
 
     .service-card p {
-        color: #94A3B8;
+        color: #64748B;
         font-size: 13px;
         line-height: 1.8;
         margin-bottom: 25px;
     }
 
     .service-link {
-        color: #B7F23B;
+        color: #2563EB;
         font-size: 13px;
         font-weight: 700;
+        text-decoration: none;
+    }
+
+    .service-link:hover {
+        color: #1D4ED8;
+        text-decoration: underline;
     }
 
     .steps {
@@ -189,31 +205,32 @@
     }
 
     .step {
-        border-top: 2px solid #293944;
+        border-top: 2px solid #CBD5E1;
         padding-top: 20px;
     }
 
     .step-number {
-        color: #B7F23B;
+        color: #2563EB;
         font-size: 12px;
         font-weight: 800;
     }
 
     .step h3 {
+        color: #172B4D;
         font-size: 15px;
         margin: 12px 0 9px;
     }
 
     .step p {
-        color: #94A3B8;
+        color: #64748B;
         font-size: 12px;
         line-height: 1.8;
     }
 
     .closing {
-        background: #16242D;
-        border: 1px solid #293944;
-        border-radius: 13px;
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        border-radius: 9px;
         padding: 38px;
         display: flex;
         justify-content: space-between;
@@ -223,12 +240,13 @@
     }
 
     .closing h2 {
+        color: #172B4D;
         font-size: 23px;
         margin-bottom: 8px;
     }
 
     .closing p {
-        color: #94A3B8;
+        color: #64748B;
         font-size: 13px;
     }
 
