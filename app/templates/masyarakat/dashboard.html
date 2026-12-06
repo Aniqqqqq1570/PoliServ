@@ -4,295 +4,8 @@
 {% block title %}Dashboard Masyarakat - PoliServ{% endblock %}
 
 {% block extra_css %}
-<style>
-    .dashboard-header {
-        margin-bottom: 28px;
-    }
-
-    .dashboard-header .eyebrow {
-        color: #2563EB;
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 1px;
-    }
-
-    .dashboard-header h1 {
-        font-size: 26px;
-        font-weight: 800;
-        letter-spacing: -0.7px;
-        margin: 10px 0 8px;
-        color: #172B4D;
-    }
-
-    .dashboard-header p {
-        color: #64748B;
-        font-size: 13px;
-        line-height: 1.7;
-    }
-
-    .verification-info {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 15px;
-        padding: 17px 20px;
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-left: 4px solid #2563EB;
-        border-radius: 9px;
-        margin-bottom: 24px;
-    }
-
-    .verification-info strong {
-        font-size: 13px;
-        color: #172B4D;
-    }
-
-    .verification-info p {
-        color: #64748B;
-        font-size: 12px;
-        margin-top: 5px;
-        line-height: 1.7;
-    }
-
-    .verification-status {
-        font-size: 11px;
-        font-weight: 700;
-        padding: 7px 11px;
-        background: #EFF6FF;
-        color: #2563EB;
-        border-radius: 6px;
-        white-space: nowrap;
-    }
-
-    .summary-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 15px;
-        margin-bottom: 30px;
-    }
-
-    .summary-card {
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        padding: 20px;
-        border-radius: 9px;
-        transition: border-color 0.2s;
-    }
-
-    .summary-card:hover {
-        border-color: #BFDBFE;
-    }
-
-    .summary-label {
-        color: #64748B;
-        font-size: 12px;
-        font-weight: 600;
-    }
-
-    .summary-number {
-        font-size: 29px;
-        font-weight: 800;
-        letter-spacing: -1px;
-        color: #172B4D;
-        margin-top: 12px;
-    }
-
-    .summary-note {
-        color: #94A3B8;
-        font-size: 11px;
-        margin-top: 5px;
-    }
-
-    .section-heading {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 15px;
-        margin-bottom: 15px;
-    }
-
-    .section-heading h2 {
-        font-size: 16px;
-        font-weight: 700;
-        color: #172B4D;
-    }
-
-    .section-heading a {
-        color: #2563EB;
-        font-size: 12px;
-        font-weight: 600;
-        text-decoration: none;
-    }
-
-    .section-heading a:hover {
-        color: #1D4ED8;
-    }
-
-    .service-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
-        margin-bottom: 30px;
-    }
-
-    .service-card {
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        padding: 22px;
-        border-radius: 9px;
-        transition: 0.2s;
-    }
-
-    .service-card:hover {
-        border-color: #BFDBFE;
-    }
-
-    .service-card h3 {
-        font-size: 14px;
-        font-weight: 700;
-        color: #172B4D;
-        margin-bottom: 9px;
-    }
-
-    .service-card p {
-        color: #64748B;
-        font-size: 12px;
-        line-height: 1.8;
-        margin-bottom: 17px;
-    }
-
-    .service-card a {
-        display: inline-block;
-        color: #2563EB;
-        font-size: 12px;
-        font-weight: 700;
-        text-decoration: none;
-    }
-
-    .service-card a:hover {
-        color: #1D4ED8;
-    }
-
-    .dashboard-panel {
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 9px;
-        padding: 21px;
-        margin-bottom: 22px;
-    }
-
-    .dashboard-table {
-        overflow-x: auto;
-    }
-
-    .dashboard-table table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 12px;
-        min-width: 600px;
-    }
-
-    .dashboard-table th,
-    .dashboard-table td {
-        padding: 14px 12px;
-        text-align: left;
-        border-bottom: 1px solid #E2E8F0;
-        white-space: nowrap;
-    }
-
-    .dashboard-table th {
-        color: #64748B;
-        font-weight: 700;
-        background: #F8FAFC;
-        font-size: 11px;
-    }
-
-    .dashboard-table td {
-        color: #334155;
-    }
-
-    .dashboard-table tr:last-child td {
-        border-bottom: none;
-    }
-
-    .dashboard-table tbody tr:hover {
-        background: #F8FAFC;
-    }
-
-    .status {
-        display: inline-block;
-        padding: 5px 9px;
-        border-radius: 5px;
-        font-size: 11px;
-        font-weight: 600;
-        background: #F1F5F9;
-        color: #475569;
-    }
-
-    .status-selesai,
-    .status-lunas,
-    .status-terverifikasi {
-        background: #DCFCE7;
-        color: #15803D;
-    }
-
-    .status-ditolak,
-    .status-expired {
-        background: #FEE2E2;
-        color: #B91C1C;
-    }
-
-    .status-diproses,
-    .status-pending,
-    .status-draf {
-        background: #FEF3C7;
-        color: #B45309;
-    }
-
-    .empty-data {
-        text-align: center;
-        padding: 30px 15px;
-        color: #64748B;
-        font-size: 12px;
-        line-height: 1.8;
-    }
-
-    .quick-link {
-        color: #2563EB;
-        text-decoration: none;
-        font-size: 12px;
-        font-weight: 700;
-    }
-
-    @media (max-width: 950px) {
-        .summary-grid {
-            grid-template-columns: repeat(2, 1fr);
-        }
-    }
-
-    @media (max-width: 650px) {
-        .summary-grid,
-        .service-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .verification-info {
-            align-items: flex-start;
-            flex-direction: column;
-        }
-
-        .dashboard-panel {
-            padding: 15px;
-        }
-
-        .dashboard-header h1 {
-            font-size: 22px;
-        }
-    }
-</style>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/masyarakat.css') }}">
 {% endblock %}
-
 
 {% block content %}
 
@@ -309,7 +22,6 @@
     </p>
 
 </div>
-
 
 <!-- STATUS VERIFIKASI -->
 
@@ -334,7 +46,6 @@
     </span>
 
 </div>
-
 
 <!-- RINGKASAN DATA -->
 
@@ -366,7 +77,6 @@
 
 </div>
 
-
 <!-- LAYANAN -->
 
 <div class="section-heading">
@@ -376,7 +86,6 @@
 <div class="service-grid">
 
     <div class="service-card">
-
         <h3>Perpanjangan SIM</h3>
 
         <p>
@@ -387,12 +96,9 @@
         <a href="{{ url_for('masyarakat.sim') }}">
             Kelola Data SIM →
         </a>
-
     </div>
 
-
     <div class="service-card">
-
         <h3>Pengesahan STNK</h3>
 
         <p>
@@ -403,12 +109,9 @@
         <a href="{{ url_for('masyarakat.kendaraan') }}">
             Kelola Kendaraan →
         </a>
-
     </div>
 
-
     <div class="service-card">
-
         <h3>Buat Pengajuan</h3>
 
         <p>
@@ -419,12 +122,9 @@
         <a href="{{ url_for('masyarakat.pengajuan') }}">
             Buat Pengajuan →
         </a>
-
     </div>
 
-
     <div class="service-card">
-
         <h3>Riwayat Layanan</h3>
 
         <p>
@@ -435,24 +135,20 @@
         <a href="{{ url_for('masyarakat.riwayat') }}">
             Lihat Riwayat →
         </a>
-
     </div>
 
 </div>
-
 
 <!-- PENGAJUAN TERAKHIR -->
 
 <div class="dashboard-panel">
 
     <div class="section-heading">
-
         <h2>Pengajuan Terakhir</h2>
 
         <a href="{{ url_for('masyarakat.riwayat') }}">
             Lihat semua →
         </a>
-
     </div>
 
     <div class="dashboard-table">
@@ -508,9 +204,7 @@
                             </span>
 
                         {% else %}
-
                             -
-
                         {% endif %}
                     </td>
 

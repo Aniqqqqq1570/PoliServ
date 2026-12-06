@@ -45,18 +45,9 @@ def register():
         no_hp = request.form.get('no_hp', '').strip()
         email = request.form.get('email', '').strip().lower()
         password = request.form.get('password', '')
-        konfirmasi_password = request.form.get(
-            'konfirmasi_password', ''
-        )
+        konfirmasi_password = request.form.get('konfirmasi_password', '')
 
-        if not all([
-            nik,
-            nama_lengkap,
-            no_hp,
-            email,
-            password,
-            konfirmasi_password
-        ]):
+        if not all([nik, nama_lengkap, no_hp, email, password, konfirmasi_password]):
             flash('Semua kolom wajib diisi.', 'danger')
             return redirect(url_for('auth.register'))
 
@@ -106,15 +97,12 @@ def register():
             db.session.add(user)
             db.session.commit()
 
-            flash(
-                'Pendaftaran berhasil. Silakan login menggunakan akun Anda.',
-                'success'
-            )
-
+            flash('Pendaftaran berhasil. Silakan login menggunakan akun Anda.', 'success')
             return redirect(url_for('auth.login'))
 
-        except Exception:
+        except Exception as e:
             db.session.rollback()
+            print("REGISTER ERROR:", e)
             flash('Pendaftaran gagal. Silakan coba kembali.', 'danger')
 
     return render_template('auth/register.html')
@@ -133,29 +121,50 @@ def login():
         email = request.form.get('email', '').strip().lower()
         password = request.form.get('password', '')
 
+        print("\n========== LOGIN DEBUG ==========")
+        print("EMAIL INPUT:", repr(email))
+
         if not email or not password:
             flash('Email dan password wajib diisi.', 'danger')
             return redirect(url_for('auth.login'))
 
-        user = User.query.filter_by(email=email).first()
+        try:
+            user = User.query.filter_by(email=email).first()
 
-        if user and check_password_hash(user.password, password):
+            print("USER DITEMUKAN:", user is not None)
 
-            if user.role not in ['masyarakat', 'petugas', 'admin']:
-                flash('Role akun tidak valid. Hubungi administrator.', 'danger')
-                return redirect(url_for('auth.login'))
+            if user:
+                print("EMAIL DATABASE:", repr(user.email))
+                print("ROLE:", user.role)
 
-            login_user(user)
+                password_cocok = check_password_hash(user.password, password)
+                print("PASSWORD COCOK:", password_cocok)
 
-            flash(
-                'Login berhasil. Selamat datang di PoliServ.',
-                'success'
-            )
+                if password_cocok:
 
-            return redirect_dashboard(user)
+                    if user.role not in ['masyarakat', 'petugas', 'admin']:
+                        flash('Role akun tidak valid. Hubungi administrator.', 'danger')
+                        return redirect(url_for('auth.login'))
 
-        flash('Email atau password salah.', 'danger')
-        return redirect(url_for('auth.login'))
+                    login_user(user)
+
+                    print("LOGIN BERHASIL")
+                    print("=================================\n")
+
+                    flash('Login berhasil. Selamat datang di PoliServ.', 'success')
+                    return redirect_dashboard(user)
+
+            print("LOGIN GAGAL")
+            print("=================================\n")
+
+            flash('Email atau password salah.', 'danger')
+            return redirect(url_for('auth.login'))
+
+        except Exception as e:
+            db.session.rollback()
+            print("LOGIN ERROR:", repr(e))
+            flash('Terjadi kesalahan saat login.', 'danger')
+            return redirect(url_for('auth.login'))
 
     return render_template('auth/login.html')
 
@@ -169,5 +178,4 @@ def logout():
         logout_user()
 
     flash('Anda berhasil keluar dari akun.', 'success')
-
     return redirect(url_for('auth.login'))

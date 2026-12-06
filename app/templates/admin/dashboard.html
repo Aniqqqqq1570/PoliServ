@@ -4,210 +4,8 @@
 {% block title %}Dashboard Admin - PoliServ{% endblock %}
 
 {% block extra_css %}
-<style>
-    .page-heading {
-        margin-bottom: 25px;
-    }
-
-    .page-heading h1 {
-        font-size: 25px;
-        margin-bottom: 7px;
-    }
-
-    .page-heading p {
-        color: var(--text-muted);
-        font-size: 13px;
-    }
-
-    .summary-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 15px;
-        margin-bottom: 25px;
-    }
-
-    .summary-card {
-        padding: 20px;
-        border: 1px solid var(--border);
-        background: var(--surface);
-        border-radius: 5px;
-    }
-
-    .summary-label {
-        color: var(--text-muted);
-        font-size: 12px;
-        margin-bottom: 12px;
-    }
-
-    .summary-number {
-        font-size: 27px;
-        font-weight: 700;
-        color: var(--text-primary);
-    }
-
-    .summary-note {
-        color: var(--text-muted);
-        font-size: 11px;
-        margin-top: 9px;
-    }
-
-    .section-heading {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 16px;
-    }
-
-    .section-heading h2 {
-        font-size: 16px;
-        font-weight: 700;
-    }
-
-    .section-heading a {
-        color: var(--accent);
-        font-size: 12px;
-        text-decoration: none;
-    }
-
-    .section-heading a:hover {
-        text-decoration: underline;
-    }
-
-    .status {
-        display: inline-block;
-        padding: 5px 9px;
-        border-radius: 4px;
-        border: 1px solid var(--border);
-        font-size: 11px;
-        white-space: nowrap;
-    }
-
-    .status-success {
-        color: #86EFAC;
-        background: rgba(34, 197, 94, 0.08);
-        border-color: rgba(34, 197, 94, 0.25);
-    }
-
-    .status-warning {
-        color: #FDE68A;
-        background: rgba(234, 179, 8, 0.08);
-        border-color: rgba(234, 179, 8, 0.25);
-    }
-
-    .status-danger {
-        color: #FCA5A5;
-        background: rgba(239, 68, 68, 0.08);
-        border-color: rgba(239, 68, 68, 0.25);
-    }
-
-    .empty-data {
-        text-align: center;
-        padding: 25px;
-        color: var(--text-muted);
-    }
-
-    .monitoring-section {
-        margin-bottom: 24px;
-    }
-
-    .table-wrapper {
-        overflow-x: auto;
-    }
-
-    .data-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 12px;
-    }
-
-    .data-table th,
-    .data-table td {
-        padding: 13px;
-        text-align: left;
-        border-bottom: 1px solid var(--border);
-        white-space: nowrap;
-    }
-
-    .data-table th {
-        color: var(--text-muted);
-        font-weight: 600;
-    }
-
-    .data-table td {
-        color: var(--text-primary);
-    }
-
-    .data-table tr:last-child td {
-        border-bottom: none;
-    }
-
-    .overview-section {
-        margin-bottom: 28px;
-    }
-
-    .overview-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 15px;
-    }
-
-    .overview-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 5px;
-        padding: 18px;
-    }
-
-    .overview-card h3 {
-        font-size: 13px;
-        margin-bottom: 15px;
-    }
-
-    .overview-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
-        padding: 9px 0;
-        border-bottom: 1px solid var(--border);
-        font-size: 12px;
-    }
-
-    .overview-row:last-child {
-        border-bottom: none;
-    }
-
-    .overview-row span {
-        color: var(--text-muted);
-    }
-
-    .overview-row strong {
-        color: var(--text-primary);
-    }
-
-    @media (max-width: 900px) {
-        .summary-grid {
-            grid-template-columns: repeat(2, 1fr);
-        }
-
-        .overview-grid {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    @media (max-width: 500px) {
-        .summary-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .page-heading h1 {
-            font-size: 22px;
-        }
-    }
-</style>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
 {% endblock %}
-
 
 {% block content %}
 
@@ -217,7 +15,6 @@
     <h1>Dashboard Admin</h1>
     <p>Ringkasan aktivitas pelayanan PoliServ.</p>
 </div>
-
 
 <!-- RINGKASAN DATA -->
 
@@ -265,7 +62,6 @@
     </div>
 
 </div>
-
 
 <!-- RINGKASAN STATUS -->
 
@@ -339,7 +135,6 @@
 
 </div>
 
-
 <!-- PENGAJUAN TERBARU -->
 
 <div class="card monitoring-section">
@@ -397,7 +192,6 @@
 
 </div>
 
-
 <!-- PEMBAYARAN TERBARU -->
 
 <div class="card monitoring-section">
@@ -453,7 +247,6 @@
 
 </div>
 
-
 <!-- PENGIRIMAN TERBARU -->
 
 <div class="card monitoring-section">
@@ -503,7 +296,6 @@
     </div>
 
 </div>
-
 
 {% elif halaman == 'pengajuan' %}
 
@@ -559,7 +351,6 @@
         </table>
     </div>
 </div>
-
 
 {% elif halaman == 'pembayaran' %}
 
@@ -618,7 +409,6 @@
         </table>
     </div>
 </div>
-
 
 {% elif halaman == 'pengiriman' %}
 

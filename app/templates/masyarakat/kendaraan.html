@@ -4,160 +4,8 @@
 {% block title %}Data Kendaraan - PoliServ{% endblock %}
 
 {% block extra_css %}
-<style>
-    .page-heading {
-        margin-bottom: 28px;
-    }
-
-    .page-heading h1 {
-        font-size: 25px;
-        font-weight: 800;
-        letter-spacing: -0.7px;
-        margin-bottom: 8px;
-        color: #172B4D;
-    }
-
-    .page-heading p {
-        color: #64748B;
-        font-size: 13px;
-        line-height: 1.7;
-    }
-
-    .vehicle-layout {
-        display: grid;
-        grid-template-columns: 330px minmax(0, 1fr);
-        gap: 20px;
-        align-items: start;
-    }
-
-    .vehicle-form,
-    .vehicle-list {
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 9px;
-        padding: 24px;
-        min-width: 0;
-    }
-
-    .vehicle-form h2,
-    .vehicle-list h2 {
-        font-size: 16px;
-        font-weight: 700;
-        margin-bottom: 8px;
-        color: #172B4D;
-    }
-
-    .section-description {
-        color: #64748B;
-        font-size: 12px;
-        line-height: 1.7;
-        margin-bottom: 24px;
-    }
-
-    .vehicle-form .btn {
-        width: 100%;
-        margin-top: 8px;
-    }
-
-    .vehicle-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 12px;
-        min-width: 700px;
-    }
-
-    .vehicle-table th,
-    .vehicle-table td {
-        padding: 14px 12px;
-        text-align: left;
-        border-bottom: 1px solid #E2E8F0;
-        white-space: nowrap;
-    }
-
-    .vehicle-table th {
-        color: #64748B;
-        font-weight: 700;
-        font-size: 11px;
-        background: #F8FAFC;
-    }
-
-    .vehicle-table td {
-        color: #334155;
-    }
-
-    .vehicle-table tr:last-child td {
-        border-bottom: none;
-    }
-
-    .vehicle-table tbody tr:hover {
-        background: #F8FAFC;
-    }
-
-    .plate-number {
-        color: #2563EB !important;
-        font-weight: 700;
-    }
-
-    .table-wrapper {
-        overflow-x: auto;
-        width: 100%;
-    }
-
-    .delete-btn {
-        background: #FFFFFF;
-        color: #DC2626;
-        border: 1px solid #FECACA;
-        padding: 7px 11px;
-        border-radius: 6px;
-        font-family: inherit;
-        font-size: 11px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: 0.2s;
-    }
-
-    .delete-btn:hover {
-        background: #FEF2F2;
-        border-color: #FCA5A5;
-    }
-
-    .table-empty {
-        text-align: center;
-        padding: 35px 15px;
-        color: #64748B;
-        font-size: 12px;
-    }
-
-    .form-note {
-        color: #94A3B8;
-        font-size: 11px;
-        line-height: 1.7;
-        margin-top: 6px;
-    }
-
-    input.uppercase {
-        text-transform: uppercase;
-    }
-
-    @media (max-width: 900px) {
-        .vehicle-layout {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    @media (max-width: 600px) {
-        .vehicle-form,
-        .vehicle-list {
-            padding: 18px;
-        }
-
-        .page-heading h1 {
-            font-size: 22px;
-        }
-    }
-</style>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/masyarakat.css') }}">
 {% endblock %}
-
 
 {% block content %}
 
@@ -311,6 +159,7 @@
                             </form>
                         </td>
                     </tr>
+
                     {% else %}
                     <tr>
                         <td colspan="7">

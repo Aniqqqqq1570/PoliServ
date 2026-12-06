@@ -4,202 +4,8 @@
 {% block title %}Riwayat Layanan - PoliServ{% endblock %}
 
 {% block extra_css %}
-<style>
-    .page-heading {
-        margin-bottom: 25px;
-    }
-
-    .page-heading h1 {
-        font-size: 25px;
-        font-weight: 800;
-        letter-spacing: -0.7px;
-        color: #172B4D;
-        margin-bottom: 8px;
-    }
-
-    .page-heading p {
-        color: #64748B;
-        font-size: 13px;
-        line-height: 1.7;
-    }
-
-    .history-summary {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 15px;
-        margin-bottom: 24px;
-    }
-
-    .summary-item {
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        padding: 20px;
-        border-radius: 9px;
-    }
-
-    .summary-item span {
-        display: block;
-        color: #64748B;
-        font-size: 12px;
-    }
-
-    .summary-item strong {
-        display: block;
-        font-size: 25px;
-        font-weight: 800;
-        color: #172B4D;
-        margin-top: 9px;
-    }
-
-    .history-panel {
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 9px;
-        padding: 22px;
-        margin-bottom: 22px;
-    }
-
-    .history-panel h2 {
-        font-size: 16px;
-        font-weight: 700;
-        color: #172B4D;
-        margin-bottom: 7px;
-    }
-
-    .section-description {
-        color: #64748B;
-        font-size: 12px;
-        line-height: 1.7;
-        margin-bottom: 20px;
-    }
-
-    .table-wrapper {
-        overflow-x: auto;
-        width: 100%;
-    }
-
-    .history-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 12px;
-        min-width: 550px;
-    }
-
-    .history-table th,
-    .history-table td {
-        padding: 14px 12px;
-        text-align: left;
-        border-bottom: 1px solid #E2E8F0;
-        white-space: nowrap;
-    }
-
-    .history-table th {
-        background: #F8FAFC;
-        color: #64748B;
-        font-size: 11px;
-        font-weight: 700;
-    }
-
-    .history-table td {
-        color: #334155;
-    }
-
-    .history-table tr:last-child td {
-        border-bottom: none;
-    }
-
-    .history-table tbody tr:hover {
-        background: #F8FAFC;
-    }
-
-    .status {
-        display: inline-block;
-        padding: 5px 9px;
-        border-radius: 5px;
-        font-size: 11px;
-        font-weight: 600;
-        background: #F1F5F9;
-        color: #475569;
-    }
-
-    .status-selesai,
-    .status-lunas,
-    .status-sampai {
-        background: #DCFCE7;
-        color: #15803D;
-    }
-
-    .status-ditolak,
-    .status-gagal,
-    .status-expired {
-        background: #FEE2E2;
-        color: #DC2626;
-    }
-
-    .status-diproses,
-    .status-pending,
-    .status-draf,
-    .status-dikirim,
-    .status-perjalanan {
-        background: #FEF3C7;
-        color: #B45309;
-    }
-
-    .empty-data {
-        text-align: center;
-        padding: 35px 15px;
-    }
-
-    .empty-data h3 {
-        font-size: 15px;
-        font-weight: 700;
-        color: #172B4D;
-        margin-bottom: 8px;
-    }
-
-    .empty-data p {
-        color: #64748B;
-        font-size: 12px;
-        margin-bottom: 15px;
-    }
-
-    .empty-data a {
-        color: #2563EB;
-        font-size: 12px;
-        font-weight: 700;
-        text-decoration: none;
-    }
-
-    .empty-data a:hover {
-        text-decoration: underline;
-    }
-
-    .payment-code {
-        font-weight: 700;
-        color: #2563EB;
-    }
-
-    .total-payment {
-        color: #172B4D !important;
-        font-weight: 700;
-    }
-
-    @media (max-width: 650px) {
-        .history-summary {
-            grid-template-columns: 1fr;
-        }
-
-        .history-panel {
-            padding: 16px;
-        }
-
-        .page-heading h1 {
-            font-size: 22px;
-        }
-    }
-</style>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/masyarakat.css') }}">
 {% endblock %}
-
 
 {% block content %}
 
@@ -210,11 +16,9 @@
     </div>
 </div>
 
-
 {% set total_pengajuan = data_pengajuan|length %}
 {% set total_selesai = data_pengajuan|selectattr('status_pengajuan', 'equalto', 'Selesai')|list|length %}
 {% set total_diproses = data_pengajuan|selectattr('status_pengajuan', 'equalto', 'Diproses')|list|length %}
-
 
 <!-- RINGKASAN -->
 
@@ -236,7 +40,6 @@
     </div>
 
 </div>
-
 
 <!-- DAFTAR PENGAJUAN -->
 
@@ -312,7 +115,6 @@
     </div>
 
 </section>
-
 
 <!-- RIWAYAT PEMBAYARAN -->
 
@@ -402,7 +204,6 @@
     </div>
 
 </section>
-
 
 <!-- STATUS PENGIRIMAN -->
 

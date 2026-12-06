@@ -394,10 +394,20 @@
                 Proses mencakup pemeriksaan E-Rikkes, E-PPSI,
                 pembayaran, dan pengiriman.
             </p>
-            <a href="{{ url_for('auth.login') if not current_user.is_authenticated else url_for('masyarakat.sim') }}"
-               class="service-link">
-                Akses layanan →
-            </a>
+
+            {% if not current_user.is_authenticated %}
+                <a href="{{ url_for('auth.login') }}" class="service-link">
+                    Akses layanan →
+                </a>
+            {% elif current_user.role == 'masyarakat' %}
+                <a href="{{ url_for('masyarakat.sim') }}" class="service-link">
+                    Akses layanan →
+                </a>
+            {% else %}
+                <a href="{{ url_for('index') }}" class="service-link">
+                    Kembali ke beranda →
+                </a>
+            {% endif %}
         </div>
 
         <div class="service-card">
@@ -408,10 +418,20 @@
                 dengan menggunakan data kendaraan yang sudah
                 didaftarkan pada akun.
             </p>
-            <a href="{{ url_for('auth.login') if not current_user.is_authenticated else url_for('masyarakat.kendaraan') }}"
-               class="service-link">
-                Akses layanan →
-            </a>
+
+            {% if not current_user.is_authenticated %}
+                <a href="{{ url_for('auth.login') }}" class="service-link">
+                    Akses layanan →
+                </a>
+            {% elif current_user.role == 'masyarakat' %}
+                <a href="{{ url_for('masyarakat.kendaraan') }}" class="service-link">
+                    Akses layanan →
+                </a>
+            {% else %}
+                <a href="{{ url_for('index') }}" class="service-link">
+                    Kembali ke beranda →
+                </a>
+            {% endif %}
         </div>
 
     </div>
@@ -470,9 +490,13 @@
             <a href="{{ url_for('masyarakat.dashboard') }}" class="btn btn-primary">
                 Buka Dashboard
             </a>
+        {% elif current_user.role == 'petugas' %}
+            <a href="{{ url_for('petugas.dashboard') }}" class="btn btn-primary">
+                Buka Dashboard
+            </a>
         {% else %}
-            <a href="{{ url_for('index') }}" class="btn btn-primary">
-                Kembali ke Beranda
+            <a href="{{ url_for('admin.dashboard') }}" class="btn btn-primary">
+                Buka Dashboard
             </a>
         {% endif %}
     {% else %}

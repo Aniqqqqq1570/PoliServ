@@ -1,0 +1,402 @@
+
+/* ==============================
+   DASHBOARD PETUGAS
+============================== */
+
+.page-heading {
+    margin-bottom: 30px;
+}
+
+.page-heading .eyebrow {
+    color: #2563EB;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.page-heading h1 {
+    color: #172B4D;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 10px 0 8px;
+}
+
+.page-heading p {
+    color: #64748B;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.summary-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.summary-card span {
+    display: block;
+    color: #64748B;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.summary-card strong {
+    display: block;
+    color: #172B4D;
+    font-size: 27px;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 16px;
+}
+
+.section-heading h2 {
+    color: #172B4D;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.section-heading a {
+    color: #2563EB;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.section-heading a:hover {
+    color: #1D4ED8;
+    text-decoration: underline;
+}
+
+.panel {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 25px;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.data-table th,
+.data-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #E2E8F0;
+    white-space: nowrap;
+}
+
+.data-table th {
+    background: #F8FAFC;
+    color: #64748B;
+    font-weight: 600;
+}
+
+.data-table td {
+    color: #334155;
+}
+
+.data-table tr:last-child td {
+    border-bottom: none;
+}
+
+.status {
+    display: inline-block;
+    color: #92400E;
+    background: #FEF3C7;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.empty-data {
+    text-align: center;
+    color: #94A3B8;
+    padding: 30px;
+    font-size: 12px;
+}
+
+@media (max-width: 950px) {
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .page-heading h1 {
+        font-size: 23px;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .summary-card {
+        padding: 17px;
+    }
+
+    .summary-card strong {
+        font-size: 23px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 400px) {
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* ==============================
+   HALAMAN VERIFIKASI PETUGAS
+============================== */
+
+.section-title {
+    color: #172B4D;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.section-description {
+    color: #64748B;
+    font-size: 12px;
+    margin-top: -8px;
+    margin-bottom: 20px;
+}
+
+.panel,
+.application-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.panel {
+    padding: 22px;
+}
+
+.data-table th,
+.data-table td {
+    padding: 14px 12px;
+}
+
+.status-pending {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.status-success {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.status-rejected {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+.action-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 230px;
+}
+
+.action-form .form-control {
+    min-width: 130px;
+    padding: 8px 10px;
+    font-size: 11px;
+}
+
+.small-btn {
+    border: none;
+    border-radius: 6px;
+    background: #2563EB;
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 11px;
+    padding: 9px 13px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.small-btn:hover {
+    background: #1D4ED8;
+}
+
+.application-card {
+    overflow: hidden;
+}
+
+.application-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 20px;
+    background: #F8FAFC;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.application-header strong {
+    font-size: 13px;
+    color: #172B4D;
+}
+
+.application-header span {
+    color: #64748B;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.application-content {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.action-section {
+    min-width: 0;
+    padding: 17px;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+}
+
+.action-section h3 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #172B4D;
+}
+
+.action-section .form-group {
+    margin-bottom: 13px;
+}
+
+.action-section label {
+    display: block;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.action-section .form-control {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 12px;
+    padding: 9px 11px;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #334155;
+}
+
+.action-section .form-control:focus,
+.action-form .form-control:focus {
+    outline: none;
+    border-color: #2563EB;
+}
+
+.action-section .small-btn {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.current-info {
+    color: #64748B;
+    font-size: 11px;
+    margin-bottom: 14px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.current-info strong {
+    color: #334155;
+}
+
+.application-card .empty-data {
+    text-align: center;
+    color: #94A3B8;
+    padding: 30px 15px;
+    font-size: 12px;
+}
+
+.closed-info {
+    color: #64748B;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    padding: 15px;
+    font-size: 12px;
+    border-radius: 6px;
+    grid-column: 1 / -1;
+    line-height: 1.8;
+}
+
+.applicant-name {
+    color: #2563EB !important;
+    font-weight: 600;
+}
+
+@media (max-width: 750px) {
+    .application-content {
+        grid-template-columns: 1fr;
+    }
+
+    .application-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .application-content {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 450px) {
+    .action-form {
+        min-width: 210px;
+    }
+}
+
